@@ -808,9 +808,11 @@
               <div class="field">
                 <label class="label" for="set-ai-model">Model Gemini</label>
                 <select class="select" id="set-ai-model">
-                  <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat)</option>
-                  <option value="gemini-2.5-pro">gemini-2.5-pro (Akurat)</option>
-                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Cepat &amp; Gratis)</option>
+                  <option value="gemini-4-hydrogen">gemini-4-hydrogen (Terbaru &amp; Akurat)</option>
+                  <option value="gemini-3.8-flash">gemini-3.8-flash (Pengganti 2.5 Pro)</option>
+                  <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+                  <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Ringan)</option>
                 </select>
               </div>
             </div>
@@ -818,7 +820,12 @@
               <div><div style="font-weight:700;">Simpan Otomatis Transaksi AI</div><div class="help-txt">Langsung simpan tanpa konfirmasi (tersedia Undo)</div></div>
               <label class="switch"><input type="checkbox" id="set-ai-auto" /><span class="slider"></span></label>
             </div>
-            <div style="margin-top:8px;"><button type="button" class="btn btn-soft btn-sm" id="btn-save-ai">Simpan Pengaturan AI</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-save-ai">Simpan Pengaturan AI</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-check-ai">🔄 Cek &amp; Muat Model</button>
+            </div>
+            <div class="alert-in hidden" id="set-ai-status" style="margin:10px 0 0;word-break:break-word;"></div>
+            <p class="help-txt" style="margin-top:8px;">Catatan: model lama seperti <i>gemini-2.5-flash</i> / <i>2.0-flash</i> sudah tidak tersedia untuk API key baru. Ketuk <b>Cek &amp; Muat Model</b> agar aplikasi mengambil daftar model aktif langsung dari Google AI Studio.</p>
           </div>
 
           <!-- 6. Backup & Data -->
@@ -1194,6 +1201,14 @@
       const DATA_KEY = "jfinance_data_v1";
       const DEVICE_KEY = "jfinance_device_v1";
       const SYNC_KEY = "jfinance_sync_v1";
+      const DEFAULT_AI_MODEL = "gemini-3.5-flash-lite";
+      const AI_MODEL_MIGRATE = {
+        "gemini-2.5-flash": "gemini-3.5-flash-lite",
+        "gemini-2.0-flash": "gemini-3.5-flash-lite",
+        "gemini-2.0-flash-lite": "gemini-3.5-flash-lite",
+        "gemini-2.5-pro": "gemini-3.8-flash",
+        "gemini-3.5-flash": "gemini-3.6-flash"
+      };
       const COLORS = ["#0d9488", "#2563eb", "#7c3aed", "#db2777", "#dc2626", "#ea580c", "#d97706", "#059669", "#475569", "#0891b2"];
       const CAT_EMOJIS = [
         "🍜", "☕", "🛒", "⚡", "⛽", "🏥", "🛍️", "🏠",
@@ -1305,10 +1320,16 @@
       }
 
       function loadDevice() {
-        const def = { theme: "light", aiKey: "", aiModel: "gemini-2.5-flash", aiAutoSave: false, sbUrl: "", sbKey: "", sbAutoSync: true, sbSyncRcpt: true };
+        const def = { theme: "light", aiKey: "", aiModel: DEFAULT_AI_MODEL, aiAutoSave: false, sbUrl: "", sbKey: "", sbAutoSync: true, sbSyncRcpt: true };
         try {
           const raw = safeLS.get(DEVICE_KEY);
-          return raw ? Object.assign({}, def, JSON.parse(raw)) : def;
+          const merged = raw ? Object.assign({}, def, JSON.parse(raw)) : def;
+          if (!merged.aiModel) merged.aiModel = DEFAULT_AI_MODEL;
+          if (AI_MODEL_MIGRATE[merged.aiModel]) {
+            merged.aiModel = AI_MODEL_MIGRATE[merged.aiModel];
+            safeLS.set(DEVICE_KEY, JSON.stringify(merged));
+          }
+          return merged;
         } catch (_) { return def; }
       }
 
@@ -1641,6 +1662,25 @@
         return (Number(state.profiles.me.salary) || 0) + (Number(state.profiles.wife.salary) || 0);
       }
 
+      function ensureModelOption(sel, modelId) {
+        if (!sel || !modelId) return;
+        const exists = Array.from(sel.options).some((o) => o.value === modelId);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = modelId;
+          opt.textContent = modelId;
+          sel.appendChild(opt);
+        }
+      }
+
+      function setAiStatus(kind, msg) {
+        const el = $("set-ai-status");
+        if (!el) return;
+        if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+        el.className = "alert-in " + (kind === "ok" ? "safe" : kind === "warn" ? "warn" : "over");
+        el.textContent = msg;
+      }
+
       /* =====================================================================
          6. RENDERING
          ===================================================================== */
@@ -1956,7 +1996,8 @@
         $("sb-email").value = syncState.email || "";
 
         $("set-ai-key").value = device.aiKey || "";
-        $("set-ai-model").value = device.aiModel || "gemini-2.5-flash";
+        ensureModelOption($("set-ai-model"), device.aiModel || DEFAULT_AI_MODEL);
+        $("set-ai-model").value = device.aiModel || DEFAULT_AI_MODEL;
         $("set-ai-auto").checked = Boolean(device.aiAutoSave);
         const hasAI = Boolean((device.aiKey || "").trim());
         $("set-ai-badge").textContent = hasAI ? "Gemini API" : "Mode Lokal";
@@ -2362,9 +2403,30 @@
         return items;
       }
 
+      async function loadGeminiModels(key) {
+        const cleanKey = String(key || "").trim();
+        if (!cleanKey) throw new Error("Masukkan Gemini API Key terlebih dahulu");
+        const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(cleanKey));
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          const msg = (body && body.error && body.error.message) || "";
+          throw new Error("HTTP " + r.status + (msg ? ": " + msg.slice(0, 160) : ""));
+        }
+        const excludeRe = /(tts|image|imagen|embedding|aqa|veo|lyria|audio|live|transcribe|robotics|computer-use|nano-banana|genie|decision)/i;
+        const models = (body.models || [])
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map((m) => ({
+            id: String(m.name || "").replace(/^models\//, ""),
+            label: m.displayName || String(m.name || "").replace(/^models\//, "")
+          }))
+          .filter((m) => m.id && m.id.startsWith("gemini-") && !excludeRe.test(m.id));
+        if (!models.length) throw new Error("Tidak ada model chat Gemini yang tersedia untuk key ini");
+        return models;
+      }
+
       async function callGeminiAI(text, imgObj) {
         const key = (device.aiKey || "").trim();
-        const model = device.aiModel || "gemini-2.5-flash";
+        const model = AI_MODEL_MIGRATE[device.aiModel] || device.aiModel || DEFAULT_AI_MODEL;
         const catList = state.categories.map((c) => c.id + ":" + c.name + "(" + c.type + ")").join(", ");
         const goalList = state.goals.map((g) => g.id + ":" + g.name).join(", ");
         const sysPrompt = "Kamu asisten pencatat keuangan rumah tangga Indonesia (J.finance). Hari ini " + todayISO() + ". " +
@@ -2378,12 +2440,24 @@
         const r = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } })
+          body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json" } })
         });
-        if (!r.ok) throw new Error("Gemini HTTP " + r.status);
+        if (!r.ok) {
+          let errDetail = "";
+          try {
+            const eb = await r.json();
+            errDetail = (eb && eb.error && eb.error.message) || "";
+          } catch (_) {}
+          const hint = r.status === 404 ? " — coba buka Setelan → Asisten AI → Cek & Muat Model" : "";
+          throw new Error("Gemini HTTP " + r.status + (errDetail ? ": " + errDetail.slice(0, 180) : "") + hint);
+        }
         const data = await r.json();
-        const raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-        return JSON.parse(raw);
+        const outParts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const textPart = outParts.find((p) => p && !p.thought && typeof p.text === "string") || outParts.find((p) => p && typeof p.text === "string");
+        const raw = (textPart ? textPart.text : "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+        if (!raw) throw new Error("Respons Gemini kosong");
+        try { return JSON.parse(raw); }
+        catch (_) { return { reply: raw, items: [] }; }
       }
 
       async function saveTxRecord(tx, receiptDataUrl) {
@@ -3058,8 +3132,39 @@
         $("set-ai-auto").addEventListener("change", (e) => { device.aiAutoSave = e.target.checked; saveDevice(); });
         $("btn-save-ai").addEventListener("click", () => {
           device.aiKey = $("set-ai-key").value.trim();
-          device.aiModel = $("set-ai-model").value;
-          saveDevice(); renderSettings(); toast("Pengaturan AI disimpan");
+          device.aiModel = $("set-ai-model").value || DEFAULT_AI_MODEL;
+          saveDevice(); renderSettings();
+          setAiStatus("ok", device.aiKey ? "Pengaturan disimpan • Model aktif: " + device.aiModel : "API Key kosong — Asisten berjalan dalam Mode Lokal.");
+          toast("Pengaturan AI disimpan");
+        });
+        $("btn-check-ai").addEventListener("click", async () => {
+          const key = $("set-ai-key").value.trim();
+          const btn = $("btn-check-ai");
+          btn.disabled = true;
+          setAiStatus("warn", "Memeriksa API Key & memuat daftar model aktif...");
+          try {
+            const models = await loadGeminiModels(key);
+            const sel = $("set-ai-model");
+            const prev = AI_MODEL_MIGRATE[sel.value] || sel.value || device.aiModel || DEFAULT_AI_MODEL;
+            sel.innerHTML = models.map((m) =>
+              '<option value="' + esc(m.id) + '">' + esc(m.id) + (m.label && m.label !== m.id ? " — " + esc(m.label) : "") + '</option>'
+            ).join("");
+            const pick = models.some((m) => m.id === prev)
+              ? prev
+              : (models.find((m) => m.id === DEFAULT_AI_MODEL) || models.find((m) => m.id === "gemini-4-hydrogen") || models.find((m) => m.id === "gemini-3.8-flash") || models[0]).id;
+            sel.value = pick;
+            device.aiKey = key;
+            device.aiModel = pick;
+            saveDevice();
+            $("set-ai-badge").textContent = "Gemini API";
+            setAiStatus("ok", "✓ API Key aktif! " + models.length + " model tersedia. Dipilih: " + pick);
+            toast("Daftar model Gemini diperbarui!");
+          } catch (e) {
+            setAiStatus("err", "Gagal memuat model: " + e.message);
+            toast("Gagal cek model: " + e.message);
+          } finally {
+            btn.disabled = false;
+          }
         });
 
         // Backup & Reset
