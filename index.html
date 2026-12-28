@@ -9,8 +9,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="J.finance" />
   <title>J.finance — Pencatat Pengeluaran &amp; Tabungan</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d9488'/%3E%3Ctext x='64' y='84' font-family='system-ui,sans-serif' font-size='64' font-weight='800' fill='white' text-anchor='middle'%3EJ.%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230d9488'/%3E%3Ctext x='90' y='118' font-family='system-ui,sans-serif' font-size='90' font-weight='800' fill='white' text-anchor='middle'%3EJ.%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ccircle cx='33' cy='19' r='9' fill='%23f59e0b'/%3E%3Ccircle cx='33' cy='19' r='6.5' fill='%23facc15'/%3E%3Cpath d='M33 14.5l1.2 3.3 3.3 1.2-3.3 1.2L33 23.5l-1.2-3.3-3.3-1.2 3.3-1.2z' fill='%23fef9c3'/%3E%3Cpath d='M47.5 36.5c3-1 5 2 3.5 4.2-1 1.4-3 .8-2.5-.6.4-1 2-.9 3.6.3' fill='none' stroke='%2399f6e4' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='25' y='45' width='5.2' height='8' rx='2.6' fill='%235eead4'/%3E%3Crect x='39' y='45' width='5.2' height='8' rx='2.6' fill='%235eead4'/%3E%3Crect x='21' y='45.5' width='5.6' height='8.8' rx='2.8' fill='%23ccfbf1'/%3E%3Crect x='35' y='45.5' width='5.6' height='8.8' rx='2.8' fill='%23ccfbf1'/%3E%3Cellipse cx='32' cy='38' rx='16' ry='13' fill='%23ccfbf1'/%3E%3Crect x='25' y='25.5' width='15.5' height='3' rx='1.5' fill='%23064e3b'/%3E%3Cpath d='M21 29c-2-4.5-1.5-8.5 1-7.5 2 .8 3.8 3.8 4.8 6.3z' fill='%2399f6e4'/%3E%3Cpath d='M27.5 29.5c1-4.5 3.4-7 5.2-5.6 1.5 1.1 1.4 4 .5 6.2z' fill='%23f0fdfa'/%3E%3Cellipse cx='15' cy='39.5' rx='5.6' ry='4.5' fill='%23f0fdfa' stroke='%235eead4' stroke-width='.9'/%3E%3Cellipse cx='13.4' cy='39.5' rx='1.1' ry='1.7' fill='%230f766e'/%3E%3Cellipse cx='16.5' cy='39.5' rx='1.1' ry='1.7' fill='%230f766e'/%3E%3Ccircle cx='23.6' cy='34.4' r='2.1' fill='%230f3d3e'/%3E%3Ccircle cx='22.9' cy='33.7' r='.7' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 
   <!-- Global Error Catcher so failures never stay silent on mobile -->
   <script>
@@ -118,7 +120,8 @@
     .app { display: flex; min-height: 100dvh; width: 100%; }
     .sidebar { display: none; width: var(--side-w); flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); flex-direction: column; padding: 18px 14px; position: sticky; top: 0; height: 100dvh; overflow-y: auto; }
     .brand { display: flex; align-items: center; gap: 11px; padding: 4px 6px 18px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; font-weight: 900; font-size: 19px; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3); }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; font-weight: 900; font-size: 19px; display: grid; place-items: center; flex-shrink: 0; overflow: hidden; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3); }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
     .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; line-height: 1.15; }
     .brand-sub { font-size: 11.5px; color: var(--muted); }
     .snav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -459,7 +462,27 @@
     <!-- Desktop / Tablet Unfolded Sidebar -->
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark">J.</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="33" cy="19" r="9" fill="#f59e0b"/>
+            <circle cx="33" cy="19" r="6.5" fill="#facc15"/>
+            <path d="M33 14.5l1.2 3.3 3.3 1.2-3.3 1.2L33 23.5l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#fef9c3"/>
+            <path d="M47.5 36.5c3-1 5 2 3.5 4.2-1 1.4-3 .8-2.5-.6.4-1 2-.9 3.6.3" fill="none" stroke="#99f6e4" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="25" y="45" width="5.2" height="8" rx="2.6" fill="#5eead4"/>
+            <rect x="39" y="45" width="5.2" height="8" rx="2.6" fill="#5eead4"/>
+            <rect x="21" y="45.5" width="5.6" height="8.8" rx="2.8" fill="#ccfbf1"/>
+            <rect x="35" y="45.5" width="5.6" height="8.8" rx="2.8" fill="#ccfbf1"/>
+            <ellipse cx="32" cy="38" rx="16" ry="13" fill="#ccfbf1"/>
+            <rect x="25" y="25.5" width="15.5" height="3" rx="1.5" fill="#064e3b"/>
+            <path d="M21 29c-2-4.5-1.5-8.5 1-7.5 2 .8 3.8 3.8 4.8 6.3z" fill="#99f6e4"/>
+            <path d="M27.5 29.5c1-4.5 3.4-7 5.2-5.6 1.5 1.1 1.4 4 .5 6.2z" fill="#f0fdfa"/>
+            <ellipse cx="15" cy="39.5" rx="5.6" ry="4.5" fill="#f0fdfa" stroke="#5eead4" stroke-width=".9"/>
+            <ellipse cx="13.4" cy="39.5" rx="1.1" ry="1.7" fill="#0f766e"/>
+            <ellipse cx="16.5" cy="39.5" rx="1.1" ry="1.7" fill="#0f766e"/>
+            <circle cx="23.6" cy="34.4" r="2.1" fill="#0f3d3e"/>
+            <circle cx="22.9" cy="33.7" r=".7" fill="#fff"/>
+          </svg>
+        </div>
         <div>
           <div class="brand-name">J.finance</div>
           <div class="brand-sub">Keuangan &amp; Tabungan</div>
@@ -501,7 +524,27 @@
     <div class="content-area">
       <header class="topbar">
         <div class="topbar-left">
-          <div class="brand-mark mob-brand">J.</div>
+          <div class="brand-mark mob-brand" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="33" cy="19" r="9" fill="#f59e0b"/>
+              <circle cx="33" cy="19" r="6.5" fill="#facc15"/>
+              <path d="M33 14.5l1.2 3.3 3.3 1.2-3.3 1.2L33 23.5l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#fef9c3"/>
+              <path d="M47.5 36.5c3-1 5 2 3.5 4.2-1 1.4-3 .8-2.5-.6.4-1 2-.9 3.6.3" fill="none" stroke="#99f6e4" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="25" y="45" width="5.2" height="8" rx="2.6" fill="#5eead4"/>
+              <rect x="39" y="45" width="5.2" height="8" rx="2.6" fill="#5eead4"/>
+              <rect x="21" y="45.5" width="5.6" height="8.8" rx="2.8" fill="#ccfbf1"/>
+              <rect x="35" y="45.5" width="5.6" height="8.8" rx="2.8" fill="#ccfbf1"/>
+              <ellipse cx="32" cy="38" rx="16" ry="13" fill="#ccfbf1"/>
+              <rect x="25" y="25.5" width="15.5" height="3" rx="1.5" fill="#064e3b"/>
+              <path d="M21 29c-2-4.5-1.5-8.5 1-7.5 2 .8 3.8 3.8 4.8 6.3z" fill="#99f6e4"/>
+              <path d="M27.5 29.5c1-4.5 3.4-7 5.2-5.6 1.5 1.1 1.4 4 .5 6.2z" fill="#f0fdfa"/>
+              <ellipse cx="15" cy="39.5" rx="5.6" ry="4.5" fill="#f0fdfa" stroke="#5eead4" stroke-width=".9"/>
+              <ellipse cx="13.4" cy="39.5" rx="1.1" ry="1.7" fill="#0f766e"/>
+              <ellipse cx="16.5" cy="39.5" rx="1.1" ry="1.7" fill="#0f766e"/>
+              <circle cx="23.6" cy="34.4" r="2.1" fill="#0f3d3e"/>
+              <circle cx="22.9" cy="33.7" r=".7" fill="#fff"/>
+            </svg>
+          </div>
           <h1 class="page-title" id="page-title">Beranda</h1>
         </div>
         <div class="topbar-right">
@@ -712,7 +755,7 @@
             </div>
             <div class="grid-2">
               <div class="field"><label class="label" for="sb-url">Project URL</label><input class="input" id="sb-url" placeholder="https://xxxxxx.supabase.co" autocomplete="off" /></div>
-              <div class="field"><label class="label" for="sb-key">Public / Anon Key</label><input class="input" id="sb-key" type="password" placeholder="eyJ... (JANGAN service_role)" autocomplete="off" /></div>
+              <div class="field"><label class="label" for="sb-key">Public / Anon Key</label><input class="input" id="sb-key" type="password" placeholder="eyJ... / sb_publishable_... (JANGAN service_role)" autocomplete="off" /></div>
             </div>
             <div id="sb-auth-out">
               <div class="grid-2">
@@ -741,6 +784,7 @@
                 <button type="button" class="btn btn-danger btn-sm" id="btn-sb-logout">Keluar</button>
               </div>
             </div>
+            <div class="alert-in over hidden" id="sb-err-box" style="margin:10px 0 0;word-break:break-word;"></div>
             <p class="help-txt" style="margin-top:10px;">Hanya tersimpan di perangkat ini — tidak pernah ditulis ke kode GitHub. Gunakan <b>public/anon key</b> dengan RLS aktif.</p>
           </div>
 
@@ -1269,7 +1313,7 @@
       }
 
       function loadSync() {
-        const def = { session: null, householdId: "", lastSyncAt: "", dirty: {}, email: "" };
+        const def = { session: null, householdId: "", lastSyncAt: "", dirty: {}, email: "", displayName: "" };
         try {
           const raw = safeLS.get(SYNC_KEY);
           return raw ? Object.assign({}, def, JSON.parse(raw)) : def;
@@ -1299,7 +1343,16 @@
         status: "idle", // idle | busy | ok | err
         errMsg: "",
         isReady() { return Boolean(device.sbUrl && device.sbKey && syncState.session && syncState.session.access_token && syncState.householdId); },
-        cleanUrl(u) { return String(u || "").trim().replace(/\/+$/, ""); },
+        cleanUrl(u) {
+          let s = String(u || "").trim();
+          if (!s) return "";
+          if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+          try {
+            return new URL(s).origin;
+          } catch (_) {
+            return s.replace(/\/(rest|auth|storage)\/v\d+.*$/i, "").replace(/\/+$/, "");
+          }
+        },
         setStatus(st, msg) {
           this.status = st;
           this.errMsg = msg || "";
@@ -1378,6 +1431,9 @@
         async signIn(email, pass) {
           const url = this.cleanUrl(device.sbUrl);
           if (!url || !device.sbKey) throw new Error("Isi Project URL & Public/Anon Key dulu");
+          device.sbUrl = url;
+          saveDevice();
+          if ($("sb-url")) $("sb-url").value = url;
           this.setStatus("busy");
           try {
             const r = await fetch(url + "/auth/v1/token?grant_type=password", {
@@ -1386,7 +1442,21 @@
               body: JSON.stringify({ email, password: pass })
             });
             const data = await r.json().catch(() => ({}));
-            if (!r.ok) throw new Error(data.error_description || data.msg || "Login gagal (" + r.status + ")");
+            if (!r.ok) throw new Error(data.error_description || data.msg || data.message || "Login gagal (" + r.status + ")");
+            // Verify household_members before persisting session state
+            const hr = await fetch(url + "/rest/v1/household_members?user_id=eq." + encodeURIComponent(data.user.id) + "&select=household_id,display_name", {
+              headers: { apikey: device.sbKey, Authorization: "Bearer " + data.access_token }
+            });
+            const hText = await hr.text().catch(() => "");
+            let rows = null;
+            try { rows = hText ? JSON.parse(hText) : []; } catch (_) { rows = null; }
+            if (!hr.ok) {
+              const detail = (rows && (rows.message || rows.error || rows.hint)) || hText.slice(0, 140) || "Akses ditolak";
+              throw new Error("Gagal membaca household_members (HTTP " + hr.status + "): " + detail);
+            }
+            if (!Array.isArray(rows) || !rows.length || !rows[0].household_id) {
+              throw new Error("Akun belum terdaftar di household_members (0 baris). Cek tabel & RLS policy.");
+            }
             syncState.session = {
               access_token: data.access_token,
               refresh_token: data.refresh_token,
@@ -1394,13 +1464,8 @@
               user: data.user
             };
             syncState.email = email;
-            // Fetch household_id
-            const hr = await fetch(url + "/rest/v1/household_members?user_id=eq." + encodeURIComponent(data.user.id) + "&select=household_id,display_name", {
-              headers: { apikey: device.sbKey, Authorization: "Bearer " + data.access_token }
-            });
-            const rows = hr.ok ? await hr.json() : [];
-            if (!rows.length || !rows[0].household_id) throw new Error("Akun belum terdaftar di household_members");
             syncState.householdId = rows[0].household_id;
+            syncState.displayName = rows[0].display_name || "";
             saveSync();
             this.setStatus("ok");
             toast("Cloud Sync terhubung!");
@@ -1413,6 +1478,7 @@
         signOut() {
           syncState.session = null;
           syncState.householdId = "";
+          syncState.displayName = "";
           saveSync();
           this.setStatus("idle");
           toast("Keluar dari Cloud Sync");
@@ -1446,7 +1512,10 @@
                 headers: Object.assign({}, hdrs, { Prefer: "resolution=merge-duplicates,return=minimal" }),
                 body: JSON.stringify(rows)
               });
-              if (!pr.ok) throw new Error("Push gagal (" + pr.status + ")");
+              if (!pr.ok) {
+                const pt = await pr.text().catch(() => "");
+                throw new Error("Push gagal (HTTP " + pr.status + ")" + (pt ? ": " + pt.slice(0, 140) : ""));
+              }
               // Upload receipt photos for newly dirty tx
               if (device.sbSyncRcpt) {
                 for (const k of dirtyKeys) {
@@ -1465,7 +1534,10 @@
             let q = base + "/rest/v1/sync_records?household_id=eq." + encodeURIComponent(syncState.householdId) + "&select=kind,record_id,payload,is_deleted,updated_at&order=updated_at.asc";
             if (syncState.lastSyncAt) q += "&updated_at=gt." + encodeURIComponent(syncState.lastSyncAt);
             const gr = await fetch(q, { headers: hdrs });
-            if (!gr.ok) throw new Error("Pull gagal (" + gr.status + ")");
+            if (!gr.ok) {
+              const gt = await gr.text().catch(() => "");
+              throw new Error("Pull gagal (HTTP " + gr.status + ")" + (gt ? ": " + gt.slice(0, 140) : ""));
+            }
             const pulled = await gr.json();
             let maxTs = syncState.lastSyncAt || "";
             let changed = false;
@@ -1599,10 +1671,18 @@
         $("sb-auth-out").classList.toggle("hidden", signed);
         $("sb-auth-in").classList.toggle("hidden", !signed);
         if (signed) {
-          $("sb-user-info").textContent = "Terhubung sebagai " + (syncState.email || (syncState.session.user && syncState.session.user.email) || "Akun Rumah Tangga");
+          const fallbackEmail = syncState.email || (syncState.session.user && syncState.session.user.email) || "";
+          const who = syncState.displayName ? syncState.displayName + (fallbackEmail ? " (" + fallbackEmail + ")" : "") : (fallbackEmail || "Akun Rumah Tangga");
+          $("sb-user-info").textContent = "Terhubung sebagai " + who;
           $("sb-last-sync").textContent = syncState.lastSyncAt ? "Terakhir sync: " + new Date(syncState.lastSyncAt).toLocaleString("id-ID") : "Belum ada catatan sync.";
           $("sb-auto-chk").checked = Boolean(device.sbAutoSync);
           $("sb-rcpt-chk").checked = Boolean(device.sbSyncRcpt);
+        }
+        const errBox = $("sb-err-box");
+        if (errBox) {
+          const showErr = SyncEngine.status === "err" && Boolean(SyncEngine.errMsg);
+          errBox.classList.toggle("hidden", !showErr);
+          errBox.textContent = showErr ? SyncEngine.errMsg : "";
         }
       }
 
@@ -2900,11 +2980,15 @@
 
         // Supabase Cloud Sync
         $("btn-sb-save-cfg").addEventListener("click", () => {
-          device.sbUrl = $("sb-url").value.trim(); device.sbKey = $("sb-key").value.trim();
+          const clean = SyncEngine.cleanUrl($("sb-url").value);
+          $("sb-url").value = clean;
+          device.sbUrl = clean; device.sbKey = $("sb-key").value.trim();
           saveDevice(); renderSyncUI(); toast("URL & Key disimpan di perangkat ini");
         });
         $("btn-sb-login").addEventListener("click", async () => {
-          device.sbUrl = $("sb-url").value.trim(); device.sbKey = $("sb-key").value.trim(); saveDevice();
+          const clean = SyncEngine.cleanUrl($("sb-url").value);
+          $("sb-url").value = clean;
+          device.sbUrl = clean; device.sbKey = $("sb-key").value.trim(); saveDevice();
           try { await SyncEngine.signIn($("sb-email").value.trim(), $("sb-pass").value); }
           catch (e) { toast(e.message); }
         });
@@ -3038,19 +3122,12 @@
 
       function setupPWA() {
         try {
-          const manifest = {
-            name: "J.finance — Pencatat Pengeluaran & Tabungan",
-            short_name: "J.finance",
-            start_url: "./",
-            display: "standalone",
-            background_color: "#0b1120",
-            theme_color: "#0d9488",
-            icons: [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230d9488'/%3E%3Ctext x='96' y='124' font-family='system-ui,sans-serif' font-size='96' font-weight='800' fill='white' text-anchor='middle'%3EJ.%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" }]
-          };
-          const link = document.createElement("link");
-          link.rel = "manifest";
-          link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-          document.head.appendChild(link);
+          if (!document.querySelector('link[rel="manifest"]')) {
+            const link = document.createElement("link");
+            link.rel = "manifest";
+            link.href = "./manifest.json";
+            document.head.appendChild(link);
+          }
         } catch (_) {}
       }
 
