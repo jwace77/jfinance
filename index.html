@@ -448,7 +448,7 @@
         <button class="side-btn" data-tab="tx">🧾 Transaksi</button>
         <button class="side-btn" data-tab="budget">📊 Budget</button>
         <button class="side-btn" data-tab="goals">🎯 Tabungan</button>
-        <button class="side-btn" data-tab="ai">✨ Asisten AI</button>
+        <button class="side-btn" data-tab="ai">✨ Dabo 1.0</button>
         <button class="side-btn" data-tab="settings">⚙️ Setelan</button>
       </nav>
       <div class="side-foot">
@@ -618,7 +618,7 @@
           <div class="card" style="min-height:68vh;display:flex;flex-direction:column;">
             <div class="card-hd" style="margin-bottom:8px;">
               <div class="row">
-                <h2 class="card-title">✨ Asisten AI</h2>
+                <h2 class="card-title">✨ Dabo 1.0</h2>
                 <span class="badge badge-ai" id="ai-badge">Mode Lokal</span>
               </div>
               <div class="row">
@@ -696,7 +696,7 @@
           <div class="card">
             <div class="card-hd">
               <div>
-                <h2 class="card-title">Asisten AI (Gemini API)</h2>
+                <h2 class="card-title">Dabo 1.0 (Gemini API)</h2>
                 <p class="card-sub">Fleksibel untuk catat transaksi, susun budget, &amp; ngobrol bebas</p>
               </div>
               <span class="badge badge-ai" id="set-ai-badge">Mode Lokal</span>
@@ -753,7 +753,7 @@
   </nav>
 
   <!-- Floating AI -->
-  <button class="fab-ai" id="fab-ai-btn" aria-label="Buka Asisten AI">✨</button>
+  <button class="fab-ai" id="fab-ai-btn" aria-label="Buka Dabo 1.0">✨</button>
 
   <!-- Modal: Add/Edit Transaction -->
   <div class="modal-bg" id="tx-modal">
@@ -895,7 +895,7 @@
     <div class="modal" style="height:82vh;display:flex;flex-direction:column;">
       <div class="modal-hd" style="margin-bottom:8px;">
         <div class="row">
-          <h3 class="modal-title">✨ Asisten AI</h3>
+          <h3 class="modal-title">✨ Dabo 1.0</h3>
           <span class="badge badge-ai" id="ai-badge">Mode Lokal</span>
         </div>
         <button class="icon-btn" data-close="ai-drawer">✕</button>
@@ -1036,7 +1036,7 @@
         {
           id: "m_welcome",
           role: "ai",
-          text: "Halo! Aku Asisten AI J.finance. Kamu bisa:\n• Catat transaksi: \"Kopi 25rb dan makan siang 45rb\"\n• Minta rencana budget: \"Bantu buatkan budget dari gaji kami\"\n• Tanya/evaluasi pengeluaran atau ngobrol santai!"
+          text: "Halo! Aku Dabo 1.0, asisten keuangan J.finance. Kamu bisa:\n• Catat transaksi: \"Kopi 25rb dan makan siang 45rb\"\n• Minta rencana budget: \"Bantu buatkan budget dari gaji kami\"\n• Kelola kategori/master data atau ngobrol santai!"
         }
       ];
 
@@ -1239,7 +1239,7 @@
       }
 
       /* ====== NAVIGATION & RENDERING ====== */
-      const TAB_TITLES = { dash: "Beranda", tx: "Transaksi", budget: "Budget", goals: "Tabungan", ai: "Asisten AI", settings: "Setelan" };
+      const TAB_TITLES = { dash: "Beranda", tx: "Transaksi", budget: "Budget", goals: "Tabungan", ai: "Dabo 1.0", settings: "Setelan" };
 
       function switchTab(tab) {
         currentTab = tab;
@@ -1486,31 +1486,114 @@
           }).join("");
           const unsaved = (m.items || []).filter((x) => !x.saved).length;
           const bulkBtn = unsaved > 1 ? '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;width:100%;" data-aisaveall="' + m.id + '">Simpan Semua (' + unsaved + ')</button>' : "";
+          const actionCards = (m.actions || []).map((act, idx) => {
+            const lbl = act.label || describeMasterAction(act);
+            return '<div class="ai-card">' +
+              '<div style="font-size:12px;"><strong>' + esc(lbl) + '</strong></div>' +
+              '<button type="button" class="btn ' + (act.applied ? "btn-outline" : "btn-soft") + ' btn-sm" data-aiact="' + m.id + ':' + idx + '"' + (act.applied ? " disabled" : "") + '>' + (act.applied ? "✓ Diterapkan" : "Terapkan") + '</button>' +
+            '</div>';
+          }).join("");
           const budBtn = (m.budgetPlan && Object.keys(m.budgetPlan).length)
             ? '<button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;width:100%;" data-aiapplybud="' + m.id + '">' + (m.budgetApplied ? "✓ Budget Diterapkan" : "📊 Terapkan ke Budget Periode Ini") + '</button>'
             : "";
           const undoBtn = m.canUndo ? '<button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" data-aiundo="1">↩ Urungkan</button>' : "";
-          return '<div class="msg ai">' + esc(m.text).replace(/\n/g, "<br/>") + cards + bulkBtn + budBtn + undoBtn + '</div>';
+          return '<div class="msg ai">' + esc(m.text).replace(/\n/g, "<br/>") + cards + bulkBtn + actionCards + budBtn + undoBtn + '</div>';
         }).join("");
 
         host.innerHTML =
           '<div class="ai-shell">' +
             '<div class="ai-feed" id="' + hostId + '-feed">' + feed + '</div>' +
             '<div class="ai-chips">' +
+              '<button type="button" class="ai-chip" data-chip="Tambah kategori pengeluaran Langganan emoji 📱 grup wants">➕ Tambah kategori</button>' +
               '<button type="button" class="ai-chip" data-chip="Bantu buatkan rencana budget dari gaji kami sekarang">📊 Rencana budget</button>' +
               '<button type="button" class="ai-chip" data-chip="Evaluasi pengeluaran dan sisa budget periode ini">💡 Evaluasi bulan ini</button>' +
               '<button type="button" class="ai-chip" data-chip="Kopi 25rb dan makan siang 45rb">☕ Kopi &amp; makan</button>' +
-              '<button type="button" class="ai-chip" data-chip="Belanja dapur Superindo 230rb gaji istri">🛒 Belanja dapur</button>' +
               '<button type="button" class="ai-chip" data-chip="Setor dana darurat 1jt bersama">🏦 Setor tabungan</button>' +
             '</div>' +
             '<div class="ai-composer">' +
               '<button type="button" class="icon-btn" data-aicam="1" title="Scan Struk">📷</button>' +
-              '<input class="input" data-aiinput="1" placeholder="Tanya apa saja atau catat transaksi..." />' +
+              '<input class="input" data-aiinput="1" placeholder="Catat transaksi, kelola kategori, atau tanya AI..." />' +
               '<button type="button" class="btn btn-accent" data-aisend="1">Kirim</button>' +
             '</div>' +
           '</div>';
         const f = $(hostId + "-feed");
         if (f) f.scrollTop = f.scrollHeight;
+      }
+
+      function describeMasterAction(act) {
+        if (!act || !act.kind) return "Aksi Master Data";
+        if (act.kind === "cat_add") return "➕ Kategori: " + (act.emoji || "🏷️") + " " + (act.name || "");
+        if (act.kind === "cat_update") return "✏️ Edit kategori: " + (act.name || act.id || "");
+        if (act.kind === "cat_delete") return "🗑️ Hapus kategori: " + (act.name || act.id || "");
+        if (act.kind === "goal_add") return "🎯 Target baru: " + (act.name || "") + " (" + fmtRp(act.target) + ")";
+        if (act.kind === "goal_update") return "✏️ Edit target: " + (act.name || act.id || "");
+        if (act.kind === "goal_delete") return "🗑️ Hapus target: " + (act.name || act.id || "");
+        if (act.kind === "profile_update") return "💼 Update profil gaji: " + (act.who === "wife" ? "Istri" : "Saya");
+        return act.kind;
+      }
+
+      function applyMasterAction(act) {
+        if (!act || !act.kind) return false;
+        if (act.kind === "cat_add") {
+          const obj = {
+            id: uid("cat"),
+            name: String(act.name || "Kategori Baru").trim(),
+            emoji: act.emoji || "🏷️",
+            color: act.color || "#0d9488",
+            type: act.type === "income" ? "income" : "expense",
+            group: act.type === "income" ? "income" : (act.group === "needs" ? "needs" : "wants")
+          };
+          state.categories.push(obj);
+          SyncEngine.markDirty("cat", obj.id, obj, false);
+        } else if (act.kind === "cat_update") {
+          const c = state.categories.find((x) => x.id === act.id || x.name.toLowerCase() === String(act.matchName || act.name || "").toLowerCase());
+          if (!c) { toast("Kategori tidak ditemukan."); return false; }
+          if (act.name) c.name = act.name;
+          if (act.emoji) c.emoji = act.emoji;
+          if (act.color) c.color = act.color;
+          if (act.type === "income" || act.type === "expense") c.type = act.type;
+          if (act.group === "needs" || act.group === "wants" || act.group === "income") c.group = act.group;
+          SyncEngine.markDirty("cat", c.id, c, false);
+        } else if (act.kind === "cat_delete") {
+          if (state.categories.length <= 2) { toast("Sisakan minimal 2 kategori."); return false; }
+          const c = state.categories.find((x) => x.id === act.id || x.name.toLowerCase() === String(act.name || "").toLowerCase());
+          if (!c) { toast("Kategori tidak ditemukan."); return false; }
+          state.categories = state.categories.filter((x) => x.id !== c.id);
+          SyncEngine.markDirty("cat", c.id, null, true);
+        } else if (act.kind === "goal_add") {
+          const obj = {
+            id: uid("g"),
+            name: String(act.name || "Target Baru").trim(),
+            target: Math.max(0, Math.round(Number(act.target) || 0)),
+            saved: Math.max(0, Math.round(Number(act.saved) || 0))
+          };
+          state.goals.push(obj);
+          SyncEngine.markDirty("goal", obj.id, obj, false);
+        } else if (act.kind === "goal_update") {
+          const g = state.goals.find((x) => x.id === act.id || x.name.toLowerCase() === String(act.matchName || act.name || "").toLowerCase());
+          if (!g) { toast("Target tabungan tidak ditemukan."); return false; }
+          if (act.name) g.name = act.name;
+          if (act.target != null) g.target = Math.max(0, Math.round(Number(act.target) || 0));
+          if (act.saved != null) g.saved = Math.max(0, Math.round(Number(act.saved) || 0));
+          SyncEngine.markDirty("goal", g.id, g, false);
+        } else if (act.kind === "goal_delete") {
+          const g = state.goals.find((x) => x.id === act.id || x.name.toLowerCase() === String(act.name || "").toLowerCase());
+          if (!g) { toast("Target tabungan tidak ditemukan."); return false; }
+          state.goals = state.goals.filter((x) => x.id !== g.id);
+          SyncEngine.markDirty("goal", g.id, null, true);
+        } else if (act.kind === "profile_update") {
+          const who = act.who === "wife" ? "wife" : "me";
+          if (act.name) state.profiles[who].name = act.name;
+          if (act.salary != null) state.profiles[who].salary = Math.max(0, Math.round(Number(act.salary) || 0));
+          if (act.payday != null) state.profiles[who].payday = Math.min(31, Math.max(1, Number(act.payday) || state.profiles[who].payday));
+          SyncEngine.markDirty("profile", "main", state.profiles, false);
+        } else {
+          return false;
+        }
+        saveData();
+        if (device.sbToken) SyncEngine.syncNow();
+        renderAll();
+        return true;
       }
 
       function parseLocalAI(text) {
@@ -1566,7 +1649,7 @@
         const totalSalary = (Number(state.profiles.me.salary) || 0) + (Number(state.profiles.wife.salary) || 0);
 
         const sysPrompt =
-          "Kamu adalah Asisten Keuangan & teman ngobrol pintar di aplikasi J.finance (bahasa Indonesia, ramah, praktis, dan fleksibel). " +
+          "Kamu adalah Dabo 1.0, Asisten Keuangan & teman ngobrol pintar di aplikasi J.finance (bahasa Indonesia, ramah, praktis, dan fleksibel). " +
           "Hari ini: " + todayISO() + ". Periode aktif: " + range.label + ".\n" +
           "Konteks keuangan pengguna saat ini:\n" +
           "- Gaji " + (state.profiles.me.name || "Saya") + ": " + fmtRp(state.profiles.me.salary) + " (tgl " + state.profiles.me.payday + ")\n" +
@@ -1579,20 +1662,32 @@
           "Tugasmu fleksibel:\n" +
           "1. Jika pengguna mencatat transaksi/mengirim foto struk -> ekstrak ke array `items`.\n" +
           "2. Jika pengguna meminta rencana/alokasi budget -> beri penjelasan rapi di `reply` DAN isi objek `budgetPlan` (key = categoryId pengeluaran atau \"sav\" untuk tabungan, value = angka bulat rupiah) agar pengguna bisa langsung menerapkannya dengan 1 klik.\n" +
-          "3. Jika pengguna bertanya, konsultasi keuangan, evaluasi pengeluaran, atau sekadar ngobrol santai -> jawab natural, membantu, dan jangan memaksa pengguna mencatat transaksi (`items` kosong []).\n\n" +
+          "3. Jika pengguna meminta kelola master data (tambah/ubah/hapus kategori, target tabungan, atau profil gaji) -> isi array `actions` agar pengguna bisa menerapkan dengan 1 klik.\n" +
+          "4. Jika pengguna bertanya, konsultasi keuangan, evaluasi pengeluaran, atau sekadar ngobrol santai -> jawab natural, membantu, dan jangan memaksa pengguna mencatat transaksi (`items` kosong []).\n\n" +
           "Jawab HANYA JSON valid dengan format:\n" +
-          "{\"reply\":\"balasan lengkap & ramah bahasa Indonesia\",\"items\":[],\"budgetPlan\":null}\n" +
-          "Struktur setiap item bila ada transaksi: {\"type\":\"expense|income|savings\",\"amount\":angka_bulat_rupiah,\"date\":\"YYYY-MM-DD\",\"note\":\"ringkas\",\"categoryId\":\"id_kategori\",\"goalId\":\"id_goal_jika_savings\",\"goalAct\":\"deposit|withdraw\",\"wallet\":\"me|wife|shared\"}.";
+          "{\"reply\":\"balasan lengkap & ramah bahasa Indonesia\",\"items\":[],\"actions\":[],\"budgetPlan\":null}\n" +
+          "Format setiap item transaksi: {\"type\":\"expense|income|savings\",\"amount\":angka_bulat_rupiah,\"date\":\"YYYY-MM-DD\",\"note\":\"ringkas\",\"categoryId\":\"id_kategori\",\"goalId\":\"id_goal_jika_savings\",\"goalAct\":\"deposit|withdraw\",\"wallet\":\"me|wife|shared\"}.\n" +
+          "Format setiap item `actions` (opsional):\n" +
+          "- Tambah kategori: {\"kind\":\"cat_add\",\"name\":\"...\",\"emoji\":\"📱\",\"color\":\"#0d9488\",\"type\":\"expense|income\",\"group\":\"needs|wants|income\",\"label\":\"ringkas\"}\n" +
+          "- Ubah kategori: {\"kind\":\"cat_update\",\"id\":\"id_kategori\",\"name\":\"...\",\"emoji\":\"...\",\"color\":\"...\",\"group\":\"needs|wants\",\"label\":\"ringkas\"}\n" +
+          "- Hapus kategori: {\"kind\":\"cat_delete\",\"id\":\"id_kategori\",\"name\":\"...\",\"label\":\"ringkas\"}\n" +
+          "- Tambah target tabungan: {\"kind\":\"goal_add\",\"name\":\"...\",\"target\":angka,\"saved\":angka,\"label\":\"ringkas\"}\n" +
+          "- Ubah target tabungan: {\"kind\":\"goal_update\",\"id\":\"id_goal\",\"name\":\"...\",\"target\":angka,\"saved\":angka,\"label\":\"ringkas\"}\n" +
+          "- Hapus target tabungan: {\"kind\":\"goal_delete\",\"id\":\"id_goal\",\"name\":\"...\",\"label\":\"ringkas\"}\n" +
+          "- Ubah profil gaji: {\"kind\":\"profile_update\",\"who\":\"me|wife\",\"name\":\"...\",\"salary\":angka,\"payday\":1-31,\"label\":\"ringkas\"}";
 
-        const history = aiMessages.slice(-8).filter((m) => m.text).map((m) => ({
-          role: m.role === "user" ? "user" : "model",
-          parts: [{ text: m.text }]
-        }));
-        const curParts = [{ text: text || "Baca foto struk ini." }];
-        if (imgObj && imgObj.dataUrl) {
-          curParts.push({ inline_data: { mime_type: "image/jpeg", data: imgObj.dataUrl.split(",")[1] } });
+        const history = aiMessages
+          .filter((m) => m.id !== "m_welcome" && m.text)
+          .slice(-8)
+          .map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
+
+        const curParts = [{ text: text || "Baca foto struk ini dan catat transaksinya." }];
+        if (imgObj && imgObj.dataUrl && imgObj.dataUrl.includes(",")) {
+          const [meta, b64] = imgObj.dataUrl.split(",");
+          const mimeMatch = meta.match(/data:([^;]+)/);
+          curParts.push({ inlineData: { mimeType: (mimeMatch && mimeMatch[1]) || "image/jpeg", data: b64 } });
         }
-        const contents = history.slice(0, -1).concat([{ role: "user", parts: curParts }]);
+        const contents = history.concat([{ role: "user", parts: curParts }]);
 
         const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
         const r = await fetch(url, {
@@ -1607,7 +1702,7 @@
         if (!r.ok) {
           let errDetail = "";
           try { const eb = await r.json(); errDetail = (eb && eb.error && eb.error.message) || ""; } catch (_) {}
-          const hint = r.status === 404 ? " — coba buka Setelan → Asisten AI → Cek & Muat Model" : "";
+          const hint = r.status === 404 ? " — coba buka Setelan → Dabo 1.0 → Cek & Muat Model" : "";
           throw new Error("Gemini HTTP " + r.status + (errDetail ? ": " + errDetail.slice(0, 180) : "") + hint);
         }
         const data = await r.json();
@@ -1616,21 +1711,21 @@
         const raw = (textPart ? textPart.text : "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
         if (!raw) throw new Error("Respons Gemini kosong");
         try { return JSON.parse(raw); }
-        catch (_) { return { reply: raw, items: [], budgetPlan: null }; }
+        catch (_) { return { reply: raw, items: [], actions: [], budgetPlan: null }; }
       }
 
       async function sendAIMessage(text, img) {
         const clean = (text || "").trim();
         if (!clean && !img) return;
-        aiMessages.push({ id: uid("m"), role: "user", text: clean || "📷 Foto struk" });
-        renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-
-        let reply = "", items = [], budgetPlan = null;
+        let reply = "", items = [], actions = [], budgetPlan = null;
         try {
           if ((device.aiKey || "").trim()) {
             const res = await callGeminiAI(clean, img);
             reply = res.reply || "Siap, ada yang bisa dibantu lagi?";
             items = (res.items || []).map((it) => Object.assign({}, it, { amount: Math.round(Number(it.amount) || 0), date: it.date || todayISO(), saved: false, receiptId: img ? img.id : undefined }));
+            if (Array.isArray(res.actions)) {
+              actions = res.actions.filter((a) => a && a.kind).map((a) => Object.assign({}, a, { applied: false }));
+            }
             if (res.budgetPlan && typeof res.budgetPlan === "object" && !Array.isArray(res.budgetPlan)) {
               const cleaned = {};
               Object.keys(res.budgetPlan).forEach((k) => {
@@ -1641,7 +1736,7 @@
             }
           } else {
             items = parseLocalAI(clean).map((it) => Object.assign({}, it, { receiptId: img ? img.id : undefined }));
-            reply = items.length ? "Saya menangkap " + items.length + " transaksi (Mode Lokal). Cek sebelum simpan:" : "Untuk ngobrol bebas, konsultasi, atau menyusun budget otomatis, silakan masukkan Gemini API Key di Setelan → Asisten AI.";
+            reply = items.length ? "Dabo 1.0 (Mode Lokal) menangkap " + items.length + " transaksi. Cek sebelum simpan:" : "Untuk ngobrol bebas, kelola kategori/master data, atau menyusun budget otomatis, silakan masukkan Gemini API Key di Setelan → Dabo 1.0 (Gemini API).";
           }
         } catch (e) {
           items = parseLocalAI(clean);
@@ -1660,7 +1755,7 @@
           reply = "Berhasil menyimpan otomatis " + items.length + " transaksi!";
           renderAll();
         }
-        aiMessages.push({ id: uid("m"), role: "ai", text: reply, items, budgetPlan, budgetApplied: false, canUndo, imgObj: img });
+        aiMessages.push({ id: uid("m"), role: "ai", text: reply, items, actions, budgetPlan, budgetApplied: false, canUndo, imgObj: img });
         renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
       }
 
@@ -1816,18 +1911,17 @@
             return;
           }
 
-          const asall = e.target.closest("[data-aisaveall]");
-          if (asall) {
-            const m = aiMessages.find((x) => x.id === asall.dataset.aisaveall);
-            if (!m) return;
-            Promise.all(m.items.filter((x) => !x.saved).map((it) => {
-              const tx = Object.assign({ id: uid("tx") }, it); delete tx.saved;
-              it.saved = true;
-              return saveTxRecord(tx, m.imgObj ? m.imgObj.dataUrl : null);
-            })).then(() => {
-              renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host"); renderAll();
-              toast("Semua transaksi AI disimpan!");
-            });
+          const aAct = e.target.closest("[data-aiact]");
+          if (aAct) {
+            const [mid, idx] = aAct.dataset.aiact.split(":");
+            const m = aiMessages.find((x) => x.id === mid);
+            if (!m || !m.actions || !m.actions[idx]) return;
+            const act = m.actions[idx];
+            if (applyMasterAction(act)) {
+              act.applied = true;
+              renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
+              toast("Perubahan master data diterapkan!");
+            }
             return;
           }
 
