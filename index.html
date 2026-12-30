@@ -2,1851 +2,1708 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>J.finance — Pencatat Pengeluaran & Tabungan</title>
+  <meta name="description" content="Pencatat pengeluaran, gaji dual, alokasi budget 50/30/20, foto struk, dan tabungan rumah tangga." />
   <meta name="theme-color" content="#0d9488" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="J.finance" />
-  <title>J.finance — Pencatat Pengeluaran & Tabungan</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314b8a6'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='33' cy='21' r='8' fill='%23fbbf24' stroke='%23f59e0b' stroke-width='2'/%3E%3Cpath d='M33 16v10M30 19h6M30 23h6' stroke='%2392400e' stroke-width='1.5' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='38' rx='16' ry='12' fill='%23ccfbf1'/%3E%3Cellipse cx='16' cy='39' rx='5' ry='4' fill='%2399f6e4'/%3E%3Ccircle cx='14.5' cy='38.5' r='1' fill='%230f766e'/%3E%3Ccircle cx='17.5' cy='38.5' r='1' fill='%230f766e'/%3E%3Ccircle cx='23' cy='34' r='1.7' fill='%230f766e'/%3E%3Crect x='27' y='28' width='10' height='2.6' rx='1.3' fill='%230f766e'/%3E%3Cpath d='M23 47l-1 5h4l1-4M38 47l1 5h4l-1-4' stroke='%2399f6e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="./icons/180.png" />
   <style>
     :root {
       --bg: #f1f5f9;
-      --card: #ffffff;
-      --card-2: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #0d9488;
       --primary-dark: #0f766e;
       --primary-soft: #ccfbf1;
-      --ai: #6d28d9;
-      --ai-soft: #ede9fe;
-      --ok: #059669;
-      --ok-soft: #d1fae5;
+      --accent: #7c3aed;
+      --accent-soft: #ede9fe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
       --warn: #d97706;
       --warn-soft: #fef3c7;
-      --bad: #dc2626;
-      --bad-soft: #fee2e2;
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
       --radius: 16px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --safe-t: env(safe-area-inset-top, 0px);
       --safe-b: env(safe-area-inset-bottom, 0px);
     }
-    html.dark {
+    body.dark {
       --bg: #0b1120;
-      --card: #131c2e;
-      --card-2: #19243a;
+      --surface: #111827;
+      --surface-2: #1f2937;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #26334d;
-      --primary-soft: rgba(20, 184, 166, 0.16);
-      --ai-soft: rgba(139, 92, 246, 0.2);
-      --ok-soft: rgba(16, 185, 129, 0.18);
-      --warn-soft: rgba(245, 158, 11, 0.18);
-      --bad-soft: rgba(239, 68, 68, 0.18);
+      --border: #334155;
+      --primary-soft: rgba(13, 148, 136, 0.22);
+      --accent-soft: rgba(124, 58, 237, 0.24);
+      --danger-soft: rgba(220, 38, 38, 0.2);
+      --warn-soft: rgba(217, 119, 6, 0.2);
+      --ok-soft: rgba(22, 163, 74, 0.2);
       --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; line-height: 1.45; overflow-x: hidden; }
-    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-    a { color: var(--primary); text-decoration: none; }
+    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
 
-    /* Layout */
-    .app { display: flex; min-height: 100vh; width: 100%; }
-    .sidebar { width: 248px; flex-shrink: 0; background: var(--card); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
-    .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 16px; }
-    .brand-icon { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #14b8a6, #0f766e); display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3); }
-    .brand-title { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-    .nav-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 0; background: transparent; border-radius: 12px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: left; transition: all .15s ease; }
-    .nav-btn:hover { background: var(--card-2); color: var(--text); }
-    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
-    .nav-btn .ico { font-size: 18px; width: 22px; text-align: center; }
+    /* App Shell */
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 248px; background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: calc(16px + var(--safe-t)) 12px 16px;
+      position: sticky; top: 0; height: 100vh; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .brand-icon { width: 38px; height: 38px; border-radius: 12px; overflow: hidden; flex-shrink: 0; box-shadow: 0 2px 8px rgba(13,148,136,0.25); }
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+      font-weight: 600; font-size: 0.9rem; color: var(--muted); transition: 0.15s; text-align: left;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary-dark); }
+    body.dark .nav-btn.active { color: #5eead4; }
 
-    .main { flex: 1; min-width: 0; padding: 0 0 calc(84px + var(--safe-b)); display: flex; flex-direction: column; }
-    .topbar { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; padding-bottom: calc(84px + var(--safe-b)); }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-t)) 16px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    body.dark .topbar { background: rgba(17,24,39,0.88); }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-icon { display: none; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #14b8a6, #0f766e); place-items: center; flex-shrink: 0; }
-    .page-title { font-weight: 800; font-size: 18px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-brand-mob { display: none; width: 32px; height: 32px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .page-title { font-size: 1.15rem; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    .content { width: 100%; max-width: 980px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .view { display: none; flex-direction: column; gap: 14px; }
-    .view.active { display: flex; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); white-space: nowrap;
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .sync-pill.ok { color: var(--ok); border-color: rgba(22,163,74,0.3); background: var(--ok-soft); }
+    .sync-pill.ok .sync-dot { background: var(--ok); }
+    .sync-pill.busy { color: var(--warn); background: var(--warn-soft); }
+    .sync-pill.busy .sync-dot { background: var(--warn); }
+    .sync-pill.err { color: var(--danger); background: var(--danger-soft); }
+    .sync-pill.err .sync-dot { background: var(--danger); }
 
-    /* Bottom Nav (Mobile) */
-    .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); padding: 6px 4px calc(6px + var(--safe-b)); justify-content: space-around; align-items: center; }
-    .bnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; color: var(--muted); padding: 6px 2px; border-radius: 10px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
-    .bnav-btn .ico { font-size: 19px; line-height: 1; }
-    .bnav-btn.active { color: var(--primary); }
-
-    /* Floating AI button */
-    .fab-ai { position: fixed; right: 16px; bottom: calc(78px + var(--safe-b)); z-index: 25; border: 0; border-radius: 999px; background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; padding: 12px 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(109, 40, 217, 0.4); cursor: pointer; }
-    .fab-ai:active { transform: scale(0.97); }
-
-    /* Cards & Grid */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
-    .card-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .card-title { font-weight: 700; font-size: 15px; margin: 0; }
-    .card-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-
-    /* Hero */
-    .hero { background: linear-gradient(135deg, #0d9488, #0f766e 60%, #115e59); color: #fff; border: 0; }
-    .hero-label { font-size: 12px; opacity: .88; font-weight: 500; }
-    .hero-val { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 10px; }
-    .hero-sub { font-size: 12px; opacity: .9; }
-    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
-    .hero .stat-box { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.18); color: #fff; }
-    .hero .stat-lbl { color: rgba(255,255,255,0.85); }
-
-    /* Badges & Pills */
-    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
-    .badge-ok { background: var(--ok-soft); color: var(--ok); }
-    .badge-warn { background: var(--warn-soft); color: var(--warn); }
-    .badge-bad { background: var(--bad-soft); color: var(--bad); }
-    .badge-ai { background: var(--ai-soft); color: var(--ai); }
-    .badge-muted { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
-
-    /* Inputs & Buttons */
-    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .input, .select, .textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-2); color: var(--text); outline: none; transition: border-color .15s; }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
-    .textarea { resize: vertical; min-height: 70px; }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 12px; font-weight: 700; border: 0; cursor: pointer; transition: all .15s; white-space: nowrap; }
-    .btn:active { transform: scale(0.97); }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 12px; font-weight: 700; font-size: 0.86rem; transition: 0.15s;
+    }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-ai { background: var(--ai); color: #fff; }
-    .btn-soft { background: var(--primary-soft); color: var(--primary); }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-danger { background: var(--bad-soft); color: var(--bad); }
-    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 10px; }
-    .icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; color: var(--text); }
-    .icon-btn:hover { border-color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 10px; }
 
-    /* Lists & Chips */
+    .content { width: 100%; max-width: 1060px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-weight: 800; font-size: 0.98rem; margin: 0; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff; border: none;
+    }
+    .hero-label { font-size: 0.78rem; opacity: 0.88; }
+    .hero-val { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin: 4px 0 12px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .hero .stat-box { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.2); }
+    .stat-label { font-size: 0.73rem; opacity: 0.85; }
+    .stat-val { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-2); outline: none; font-size: 0.9rem;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+
+    .period-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; background: var(--surface-2); color: var(--muted);
+    }
+    .badge-ai { background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-err { background: var(--danger-soft); color: var(--danger); }
+
     .tx-list { display: flex; flex-direction: column; gap: 8px; }
-    .tx-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 13px; background: var(--card-2); cursor: pointer; transition: border-color .15s; }
-    .tx-item:hover { border-color: var(--primary); }
-    .tx-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; flex-shrink: 0; }
-    .tx-main { flex: 1; min-width: 0; }
-    .tx-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tx-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tx-amt { font-weight: 800; text-align: right; white-space: nowrap; }
-    .amt-exp { color: var(--bad); }
-    .amt-inc { color: var(--ok); }
+    .tx-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tx-ico {
+      width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; background: var(--surface); border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .tx-title { font-weight: 700; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-meta { font-size: 0.72rem; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .tx-amt { font-weight: 800; font-size: 0.92rem; white-space: nowrap; }
+    .amt-in { color: var(--ok); }
+    .amt-out { color: var(--danger); }
     .amt-sav { color: var(--primary); }
 
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .chip:hover { border-color: var(--primary); }
-    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
-    .chip .x-del { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 0 2px; font-size: 13px; line-height: 1; }
-    .chip .x-del:hover { color: var(--bad); }
+    .prog { width: 100%; height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+    .prog > div { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.25s; }
+    .prog.warn > div { background: var(--warn); }
+    .prog.over > div { background: var(--danger); }
 
-    /* Progress Bars */
-    .pbar { width: 100%; height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
-    .pbar > div { height: 100%; border-radius: 999px; transition: width .25s ease; }
-
-    /* AI Chat */
-    .ai-shell { display: flex; flex-direction: column; height: 100%; min-height: 360px; gap: 10px; }
-    .ai-msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px; }
-    .msg { max-width: 88%; padding: 11px 13px; border-radius: 15px; font-size: 13.5px; line-height: 1.5; word-break: break-word; }
-    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
-    .msg.ai { align-self: flex-start; background: var(--card-2); border: 1px solid var(--border); border-bottom-left-radius: 4px; width: fit-content; }
-    .msg.pending { opacity: 0.78; font-style: italic; }
-    .ai-card { margin-top: 8px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .ai-quick { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    .ai-quick .chip { flex-shrink: 0; background: var(--ai-soft); color: var(--ai); border-color: transparent; }
-    .ai-input-row { display: flex; align-items: center; gap: 8px; }
-    .ai-input-row .input { flex: 1; min-width: 0; }
-
-    /* Modals */
-    .modal-bg { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(2px); align-items: center; justify-content: center; padding: 14px; }
-    .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
-    .modal-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .modal-title { font-size: 16px; font-weight: 800; margin: 0; }
-
-    /* Inline Alert */
-    .alert-box { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600; display: none; margin-top: 8px; word-break: break-word; }
-    .alert-box.show { display: block; }
-    .alert-err { background: var(--bad-soft); color: var(--bad); border: 1px solid rgba(220,38,38,0.25); }
-    .alert-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(5,150,105,0.25); }
-
-    /* Toast */
-    .toast { position: fixed; left: 50%; bottom: calc(84px + var(--safe-b)); transform: translateX(-50%) translateY(16px); z-index: 80; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .22s ease; max-width: 92vw; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .empty { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 13px; }
-    .rcpt-prev { width: 100%; max-height: 180px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); margin-top: 6px; }
-    .seg { display: flex; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; }
-    .seg button { flex: 1; border: 0; background: transparent; padding: 8px 6px; border-radius: 9px; font-weight: 700; color: var(--muted); cursor: pointer; font-size: 12.5px; }
-    .seg button.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-
-    @media (max-width: 820px) {
-      .sidebar { display: none; }
-      .bottom-nav { display: flex; }
-      .topbar-icon { display: grid; }
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Bottom nav & FAB */
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + var(--safe-b));
+      grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
-    @media (max-width: 500px) {
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 6px 4px; border-radius: 10px; font-size: 0.66rem; font-weight: 700; color: var(--muted);
+    }
+    .bnav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .fab-ai {
+      position: fixed; right: 18px; bottom: calc(84px + var(--safe-b)); z-index: 45;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff;
+      border-radius: 999px; padding: 12px 16px; font-weight: 800; font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 8px 24px rgba(124,58,237,0.38);
+    }
+
+    /* Modals & Drawer */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,0.55);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border-radius: 20px; padding: 18px;
+      border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-ai { max-width: 680px; height: 82vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .ai-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .ai-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .ai-msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 0.88rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+    .ai-msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .ai-msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .ai-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .ai-prompts { padding: 8px 14px 0; display: flex; gap: 6px; overflow-x: auto; }
+    .ai-foot { padding: 10px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+
+    .alert-box {
+      padding: 10px 12px; border-radius: 12px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); word-break: break-word;
+    }
+    .alert-err { background: var(--danger-soft); color: var(--danger); border-color: rgba(220,38,38,0.28); }
+    .alert-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(22,163,74,0.28); }
+
+    .toggle {
+      position: relative; width: 44px; height: 24px; background: var(--border);
+      border-radius: 999px; transition: 0.2s; flex-shrink: 0;
+    }
+    .toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      border-radius: 50%; background: #fff; transition: 0.2s;
+    }
+    .toggle.on { background: var(--primary); }
+    .toggle.on::after { left: 23px; }
+
+    .toast {
+      position: fixed; bottom: calc(20px + var(--safe-b)); left: 50%; transform: translateX(-50%);
+      z-index: 100; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .bottom-nav { display: grid; }
+      .topbar-brand-mob { display: block; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .hero-val { font-size: 24px; }
+      .content { padding: 12px; }
+      .hero-val { font-size: 1.55rem; }
+      .fab-ai { bottom: calc(74px + var(--safe-b)); right: 12px; padding: 10px 14px; font-size: 0.8rem; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Sidebar (Desktop) -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="33" cy="20" r="8" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
-            <path d="M33 15v10M30 18h6M30 22h6" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
-            <ellipse cx="32" cy="39" rx="17" ry="12" fill="#ccfbf1"/>
-            <ellipse cx="15" cy="40" rx="5" ry="4" fill="#99f6e4"/>
-            <circle cx="13.5" cy="39.5" r="1.2" fill="#0f766e"/>
-            <circle cx="16.5" cy="39.5" r="1.2" fill="#0f766e"/>
-            <circle cx="22.5" cy="35" r="1.8" fill="#0f766e"/>
-            <rect x="27" y="29" width="10" height="2.6" rx="1.3" fill="#0f766e"/>
-            <path d="M23 48l-1 5h4l1-4M38 48l1 5h4l-1-4" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">J.finance</div>
-          <div class="brand-sub">Keuangan Rumah Tangga</div>
-        </div>
+<div class="app">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon" id="sb-logo"></div>
+      <div>
+        <div class="brand-title">J.finance</div>
+        <div class="brand-sub">Keuangan Keluarga</div>
       </div>
-      <button class="nav-btn active" data-tab="dash"><span class="ico">🏠</span> Beranda</button>
-      <button class="nav-btn" data-tab="tx"><span class="ico">🧾</span> Transaksi</button>
-      <button class="nav-btn" data-tab="budget"><span class="ico">📊</span> Budget</button>
-      <button class="nav-btn" data-tab="savings"><span class="ico">🎯</span> Tabungan</button>
-      <button class="nav-btn" data-tab="ai"><span class="ico">✨</span> Dabo 1.0</button>
-      <button class="nav-btn" data-tab="settings"><span class="ico">⚙️</span> Setelan</button>
-    </aside>
+    </div>
+    <nav class="nav-list" id="sidebar-nav">
+      <button class="nav-btn active" data-tab="dashboard">🏠 Beranda</button>
+      <button class="nav-btn" data-tab="tx">📋 Transaksi</button>
+      <button class="nav-btn" data-tab="budget">📊 Budget</button>
+      <button class="nav-btn" data-tab="savings">🏦 Tabungan</button>
+      <button class="nav-btn" data-tab="ai">✨ Dabo 1.0</button>
+      <button class="nav-btn" data-tab="settings">⚙️ Setelan</button>
+    </nav>
+    <button class="btn btn-primary" onclick="openTxModal()">+ Catat Transaksi</button>
+  </aside>
 
-    <!-- Main Content -->
-    <main class="main">
-      <header class="topbar">
-        <div class="topbar-left">
-          <div class="topbar-icon">
-            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="33" cy="20" r="8" fill="#fbbf24"/>
-              <ellipse cx="32" cy="39" rx="17" ry="12" fill="#ccfbf1"/>
-              <ellipse cx="15" cy="40" rx="5" ry="4" fill="#99f6e4"/>
-              <circle cx="22.5" cy="35" r="1.8" fill="#0f766e"/>
-            </svg>
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-brand-mob" id="mob-logo"></div>
+        <h1 class="page-title" id="page-title">Beranda</h1>
+      </div>
+      <div class="topbar-right">
+        <button class="sync-pill" id="sync-pill" onclick="SyncEngine.syncNow(true)">
+          <span class="sync-dot"></span><span id="sync-pill-text">Lokal</span>
+        </button>
+        <button class="icon-btn" title="Mode Gelap" onclick="toggleDark()" id="btn-dark">🌙</button>
+        <button class="btn btn-primary btn-sm" onclick="openTxModal()">+ Catat</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="tab-view">
+        <div class="period-bar" style="margin-bottom:12px;">
+          <button class="chip" onclick="shiftPeriod(-1)">‹</button>
+          <span id="dash-period-label" style="font-weight:800;font-size:0.9rem;"></span>
+          <button class="chip" onclick="shiftPeriod(1)">›</button>
+          <button class="chip active" data-scope="combined" onclick="setScope('combined')">Gabungan</button>
+          <button class="chip" data-scope="me" onclick="setScope('me')" id="chip-me">Saya</button>
+          <button class="chip" data-scope="wife" onclick="setScope('wife')" id="chip-wife">Istri</button>
+        </div>
+
+        <div class="card hero" style="margin-bottom:14px;">
+          <div class="hero-label" id="hero-sub">Sisa Saldo Periode Ini</div>
+          <div class="hero-val" id="hero-balance">Rp 0</div>
+          <div class="grid-3">
+            <div class="stat-box"><div class="stat-label">Pemasukan</div><div class="stat-val" id="hero-in">Rp 0</div></div>
+            <div class="stat-box"><div class="stat-label">Pengeluaran</div><div class="stat-val" id="hero-out">Rp 0</div></div>
+            <div class="stat-box"><div class="stat-label">Tabungan</div><div class="stat-val" id="hero-sav">Rp 0</div></div>
           </div>
-          <h1 class="page-title" id="page-title">Beranda</h1>
         </div>
-        <div class="topbar-right">
-          <span class="badge badge-muted" id="sync-badge"><span class="dot"></span> Lokal</span>
-          <button class="icon-btn" id="btn-theme" title="Mode Gelap">🌙</button>
-          <button class="btn btn-primary btn-sm" id="btn-add-tx">+ Catat</button>
-        </div>
-      </header>
 
-      <div class="content">
-        <!-- TAB: BERANDA -->
-        <section class="view active" id="view-dash">
-          <div class="card hero">
-            <div class="row-between">
-              <div>
-                <div class="hero-label">Sisa Arus Kas Periode Ini</div>
-                <div class="hero-val" id="hero-net">Rp 0</div>
-                <div class="hero-sub" id="hero-period">Periode Aktif</div>
-              </div>
-              <select class="select" id="dash-owner" style="width:auto;background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.28);font-weight:700;">
-                <option value="all" style="color:#0f172a;">Gabungan</option>
-                <option value="me" style="color:#0f172a;">Saya</option>
-                <option value="wife" style="color:#0f172a;">Istri</option>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="card">
+            <div class="card-h">
+              <div><h3 class="card-title">Ringkasan Budget</h3><p class="card-sub" id="dash-b-sub">Periode aktif</p></div>
+              <button class="btn btn-soft btn-sm" onclick="goTab('budget')">Atur</button>
+            </div>
+            <div id="dash-budget-mini"></div>
+          </div>
+          <div class="card">
+            <div class="card-h">
+              <div><h3 class="card-title">Target Tabungan</h3><p class="card-sub">Progress keseluruhan</p></div>
+              <button class="btn btn-soft btn-sm" onclick="goTab('savings')">Lihat</button>
+            </div>
+            <div id="dash-goals-mini"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3 class="card-title">Transaksi Terbaru</h3>
+            <button class="btn btn-soft btn-sm" onclick="goTab('tx')">Semua</button>
+          </div>
+          <div class="tx-list" id="dash-recent"></div>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section id="tab-tx" class="tab-view hidden">
+        <div class="card">
+          <div class="card-h">
+            <h3 class="card-title">Daftar Transaksi</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="input" id="tx-search" placeholder="Cari catatan..." style="width:180px;" oninput="renderTx()" />
+              <select class="select" id="tx-filter-type" style="width:130px;" onchange="renderTx()">
+                <option value="all">Semua Tipe</option>
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+                <option value="savings">Tabungan</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="openTxModal()">+ Catat</button>
+            </div>
+          </div>
+          <div class="tx-list" id="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- BUDGET -->
+      <section id="tab-budget" class="tab-view hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-h">
+            <div>
+              <h3 class="card-title">Alokasi Budget 50 / 30 / 20</h3>
+              <p class="card-sub" id="budget-period-sub"></p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="apply503020()">✨ Auto 50/30/20</button>
+              <button class="btn btn-primary btn-sm" onclick="saveBudgetFromUI()">💾 Simpan Budget</button>
+            </div>
+          </div>
+          <div class="grid-3" id="budget-summary-cards"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3 class="card-title">Budget per Kategori</h3>
+            <span class="badge">Sinkronisasi otomatis</span>
+          </div>
+          <div id="budget-cat-list" class="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- SAVINGS -->
+      <section id="tab-savings" class="tab-view hidden">
+        <div class="card">
+          <div class="card-h">
+            <div><h3 class="card-title">Target Tabungan</h3><p class="card-sub">Pantau dana darurat & impian keluarga</p></div>
+            <button class="btn btn-primary btn-sm" onclick="openGoalModal()">+ Target Baru</button>
+          </div>
+          <div id="goals-list" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- AI TAB (DABO 1.0) -->
+      <section id="tab-ai" class="tab-view hidden">
+        <div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;height:72vh;">
+          <div class="ai-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>✨ Dabo 1.0</strong>
+              <span class="badge badge-ai" id="ai-badge" onclick="onClickAIBadge()">Mode Lokal</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label style="font-size:0.76rem;display:flex;align-items:center;gap:4px;color:var(--muted);">
+                <input type="checkbox" id="ai-auto-save" onchange="toggleAIAutoSave(this.checked)" /> Auto-simpan
+              </label>
+              <button class="btn btn-soft btn-sm" onclick="clearAIChat()">Bersihkan</button>
+            </div>
+          </div>
+          <div class="ai-body" id="ai-body-tab"></div>
+          <div class="ai-prompts">
+            <button class="chip" onclick="quickAI('Bantu buatkan rencana budget dari gaji kami sekarang')">📊 Rencana budget</button>
+            <button class="chip" onclick="quickAI('Evaluasi pengeluaran periode ini')">💡 Evaluasi</button>
+            <button class="chip" onclick="quickAI('Tambah kategori pengeluaran Langganan emoji 📱 grup wants')">➕ Kategori</button>
+            <button class="chip" onclick="quickAI('Kopi 25rb dan makan siang 45rb')">☕ Kopi & makan</button>
+          </div>
+          <div class="ai-foot">
+            <input type="file" id="ai-img-tab" accept="image/*" class="hidden" onchange="handleAIImage(event)" />
+            <button class="icon-btn" title="Foto Struk" onclick="$('ai-img-tab').click()">📷</button>
+            <input class="input" id="ai-input-tab" placeholder="Catat transaksi, kelola kategori, atau tanya Dabo..." onkeydown="if(event.key==='Enter')sendAIMessage('tab')" />
+            <button class="btn btn-accent" onclick="sendAIMessage('tab')">Kirim</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab-view hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-h">
+            <div><h3 class="card-title">Tampilan & Aplikasi</h3><p class="card-sub">Preferensi tema di perangkat ini</p></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Mode Gelap (Dark Mode)</div>
+              <div style="font-size:0.75rem;color:var(--muted);">Nyaman di mata saat malam hari</div>
+            </div>
+            <button class="toggle" id="dark-toggle" onclick="toggleDark()"></button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-h">
+            <div><h3 class="card-title">Profil Gaji Dual (Saya & Istri)</h3><p class="card-sub">Atur tanggal gajian untuk siklus budget</p></div>
+            <button class="btn btn-primary btn-sm" onclick="saveProfiles()">Simpan Profil</button>
+          </div>
+          <div class="grid-2">
+            <div class="stat-box">
+              <div style="font-weight:800;margin-bottom:8px;">💼 Profil Saya</div>
+              <div class="field" style="margin-bottom:8px;"><label>Nama</label><input class="input" id="p-me-name" /></div>
+              <div class="field" style="margin-bottom:8px;"><label>Estimasi Gaji / Bulan (Rp)</label><input class="input" type="number" id="p-me-salary" /></div>
+              <div class="field"><label>Tanggal Gajian (1–31)</label><input class="input" type="number" min="1" max="31" id="p-me-payday" /></div>
+            </div>
+            <div class="stat-box">
+              <div style="font-weight:800;margin-bottom:8px;">💜 Profil Istri</div>
+              <div class="field" style="margin-bottom:8px;"><label>Nama</label><input class="input" id="p-wife-name" /></div>
+              <div class="field" style="margin-bottom:8px;"><label>Estimasi Gaji / Bulan (Rp)</label><input class="input" type="number" id="p-wife-salary" /></div>
+              <div class="field"><label>Tanggal Gajian (1–31)</label><input class="input" type="number" min="1" max="31" id="p-wife-payday" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-h">
+            <div><h3 class="card-title">Kategori Kustom</h3><p class="card-sub">Kelola kategori pemasukan, pengeluaran & tabungan</p></div>
+            <button class="btn btn-primary btn-sm" onclick="openCatModal()">+ Kategori</button>
+          </div>
+          <div id="settings-cats" class="tx-list"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-h">
+            <div><h3 class="card-title">Asisten AI — Dabo 1.0</h3><p class="card-sub">Masukkan Gemini API Key per perangkat (tidak disimpan di GitHub)</p></div>
+            <span class="badge badge-ai" id="set-ai-badge">Mode Lokal</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field">
+              <label>Gemini API Key</label>
+              <input class="input" type="password" id="ai-key" placeholder="AIza..." />
+            </div>
+            <div class="field">
+              <label>Model Gemini</label>
+              <select class="select" id="ai-model">
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Default / Hemat)</option>
+                <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+                <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
               </select>
             </div>
-            <div class="grid-3" style="margin-top:12px;">
-              <div class="stat-box"><div class="stat-lbl">Pemasukan</div><div class="stat-val" id="hero-inc">Rp 0</div></div>
-              <div class="stat-box"><div class="stat-lbl">Pengeluaran</div><div class="stat-val" id="hero-exp">Rp 0</div></div>
-              <div class="stat-box"><div class="stat-lbl">Disisihkan</div><div class="stat-val" id="hero-sav">Rp 0</div></div>
-            </div>
           </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" onclick="saveAICfg()">Simpan API Key</button>
+            <button class="btn btn-soft btn-sm" onclick="loadGeminiModels()">🔄 Cek & Muat Model</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAIKey()">Hapus Key</button>
+          </div>
+          <div id="ai-model-status" class="alert-box hidden"></div>
+        </div>
 
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-hd">
-                <div>
-                  <h3 class="card-title">Ringkasan Budget</h3>
-                  <p class="card-sub">Realisasi terhadap target periode ini</p>
-                </div>
-                <button class="btn btn-soft btn-sm" data-goto="budget">Atur</button>
-              </div>
-              <div id="dash-budget-bars"></div>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-h">
+            <div>
+              <h3 class="card-title">Cloud Sync (Supabase)</h3>
+              <p class="card-sub" id="sb-user-info">Sinkronisasi otomatis dua arah antar perangkat</p>
             </div>
-            <div class="card">
-              <div class="card-hd">
-                <div>
-                  <h3 class="card-title">Target Tabungan</h3>
-                  <p class="card-sub">Progres simpanan keluarga</p>
-                </div>
-                <button class="btn btn-soft btn-sm" data-goto="savings">Lihat</button>
-              </div>
-              <div id="dash-goals"></div>
-            </div>
+            <span class="badge" id="sb-status-badge">Belum Terhubung</span>
           </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="field"><label>Project URL</label><input class="input" id="sb-url" placeholder="https://xxx.supabase.co" /></div>
+            <div class="field"><label>Public / Publishable Key</label><input class="input" type="password" id="sb-key" placeholder="sb_publishable_..." /></div>
+            <div class="field"><label>Email Akun</label><input class="input" type="email" id="sb-email" placeholder="nama@email.com" /></div>
+            <div class="field"><label>Password</label><input class="input" type="password" id="sb-pass" placeholder="••••••••" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn btn-primary btn-sm" onclick="SyncEngine.login()">Masuk & Sinkronkan</button>
+            <button class="btn btn-soft btn-sm" onclick="SyncEngine.saveConfig()">Simpan URL & Key</button>
+            <button class="btn btn-soft btn-sm" onclick="SyncEngine.syncNow(true)">Sinkron Sekarang</button>
+            <button class="btn btn-danger btn-sm" onclick="SyncEngine.logout()">Keluar</button>
+          </div>
+          <div id="sb-alert" class="alert-box hidden"></div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:8px;">URL & Public Key terisi otomatis. Anda cukup memasukkan Email & Password di perangkat baru.</div>
+        </div>
 
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Transaksi Terbaru</h3>
-                <p class="card-sub">5 catatan terakhir pada periode ini</p>
-              </div>
-              <button class="btn btn-outline btn-sm" data-goto="tx">Semua</button>
-            </div>
-            <div class="tx-list" id="dash-recent"></div>
+        <div class="card">
+          <div class="card-h">
+            <div><h3 class="card-title">Cadangan Lokal (JSON)</h3><p class="card-sub">Ekspor atau impor seluruh data</p></div>
           </div>
-        </section>
-
-        <!-- TAB: TRANSAKSI -->
-        <section class="view" id="view-tx">
-          <div class="card">
-            <div class="row-between" style="margin-bottom:10px;">
-              <div class="row">
-                <select class="select" id="tx-filter-owner" style="width:auto;">
-                  <option value="all">Semua Profil</option>
-                  <option value="me">Saya</option>
-                  <option value="wife">Istri</option>
-                </select>
-                <select class="select" id="tx-filter-type" style="width:auto;">
-                  <option value="all">Semua Tipe</option>
-                  <option value="expense">Pengeluaran</option>
-                  <option value="income">Pemasukan</option>
-                  <option value="savings">Tabungan</option>
-                </select>
-              </div>
-              <input class="input" id="tx-search" placeholder="Cari catatan..." style="max-width:220px;" />
-            </div>
-            <div class="tx-list" id="tx-list-all"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="exportJSON()">⬇️ Ekspor JSON</button>
+            <button class="btn btn-soft btn-sm" onclick="$('import-file').click()">⬆️ Impor JSON</button>
+            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)" />
           </div>
-        </section>
-
-        <!-- TAB: BUDGET -->
-        <section class="view" id="view-budget">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Perencanaan Budget 50 / 30 / 20</h3>
-                <p class="card-sub" id="budget-basis-lbl">Berdasarkan estimasi gaji gabungan</p>
-              </div>
-              <div class="row">
-                <button class="btn btn-soft btn-sm" id="btn-budget-auto">⚡ Isi 50/30/20</button>
-                <button class="btn btn-outline btn-sm" id="btn-bud-add-cat">+ Kategori</button>
-                <button class="btn btn-primary btn-sm" id="btn-budget-save">Simpan Budget</button>
-              </div>
-            </div>
-            <div class="grid-3" style="margin-bottom:14px;">
-              <div class="stat-box"><div class="stat-lbl">Kebutuhan (50%)</div><div class="stat-val" id="bud-needs-sum">Rp 0</div></div>
-              <div class="stat-box"><div class="stat-lbl">Keinginan (30%)</div><div class="stat-val" id="bud-wants-sum">Rp 0</div></div>
-              <div class="stat-box"><div class="stat-lbl">Tabungan (20%)</div><div class="stat-val" id="bud-sav-sum">Rp 0</div></div>
-            </div>
-            <div id="budget-rows" style="display:flex;flex-direction:column;gap:10px;"></div>
-          </div>
-        </section>
-
-        <!-- TAB: TABUNGAN -->
-        <section class="view" id="view-savings">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Target Tabungan</h3>
-                <p class="card-sub">Pantau dana darurat, liburan, dan impian keluarga</p>
-              </div>
-              <button class="btn btn-primary btn-sm" id="btn-add-goal">+ Target Baru</button>
-            </div>
-            <div class="grid-2" id="goals-grid"></div>
-          </div>
-        </section>
-
-        <!-- TAB: DABO 1.0 AI -->
-        <section class="view" id="view-ai">
-          <div class="card" style="height:calc(100vh - 150px);min-height:460px;display:flex;flex-direction:column;">
-            <div class="card-hd" style="margin-bottom:8px;">
-              <div class="row">
-                <h3 class="card-title">✨ Dabo 1.0</h3>
-                <span class="badge badge-warn" id="ai-badge" data-aimodebtn="1" style="cursor:pointer;" title="Ketuk untuk atur / kembali ke Gemini API">Mode Lokal</span>
-              </div>
-              <div class="row">
-                <label class="row" style="font-size:12px;color:var(--muted);cursor:pointer;">
-                  <input type="checkbox" id="ai-autosave-chk" /> Auto-simpan
-                </label>
-                <button class="btn btn-outline btn-sm" id="btn-ai-clear">Bersihkan</button>
-              </div>
-            </div>
-            <div id="ai-tab-host" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
-          </div>
-        </section>
-
-        <!-- TAB: SETELAN -->
-        <section class="view" id="view-settings">
-          <!-- Profil Gaji Dual -->
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Profil Gaji Dual (Saya &amp; Istri)</h3>
-                <p class="card-sub">Atur tanggal gajian berbeda untuk siklus budget</p>
-              </div>
-              <button class="btn btn-primary btn-sm" id="btn-save-profiles">Simpan Profil Gaji</button>
-            </div>
-            <div class="grid-2">
-              <div class="stat-box" style="display:flex;flex-direction:column;gap:8px;">
-                <strong style="color:var(--primary);">💼 Profil Saya</strong>
-                <div class="field"><label>Nama</label><input class="input" id="prof-me-name" /></div>
-                <div class="field"><label>Estimasi Gaji / Bulan (Rp)</label><input class="input" type="number" id="prof-me-sal" /></div>
-                <div class="field"><label>Tanggal Gajian (1–31)</label><input class="input" type="number" min="1" max="31" id="prof-me-day" /></div>
-              </div>
-              <div class="stat-box" style="display:flex;flex-direction:column;gap:8px;">
-                <strong style="color:var(--ai);">💜 Profil Istri</strong>
-                <div class="field"><label>Nama</label><input class="input" id="prof-wife-name" /></div>
-                <div class="field"><label>Estimasi Gaji / Bulan (Rp)</label><input class="input" type="number" id="prof-wife-sal" /></div>
-                <div class="field"><label>Tanggal Gajian (1–31)</label><input class="input" type="number" min="1" max="31" id="prof-wife-day" /></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cloud Sync Supabase -->
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Cloud Sync (Supabase)</h3>
-                <p class="card-sub" id="sb-status-sub">Sinkronisasi data &amp; foto struk antara 2 HP</p>
-              </div>
-              <span class="badge badge-muted" id="sb-badge">Lokal</span>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Project URL</label><input class="input" id="sb-url" placeholder="https://xxxx.supabase.co" /></div>
-              <div class="field"><label>Public / Anon Key</label><input class="input" type="password" id="sb-key" placeholder="eyJ... atau sb_publishable_..." /></div>
-              <div class="field"><label>Email Akun</label><input class="input" type="email" id="sb-email" placeholder="nama@jfinance.com" /></div>
-              <div class="field"><label>Password</label><input class="input" type="password" id="sb-pass" placeholder="Password akun" /></div>
-            </div>
-            <div class="row" style="margin-top:12px;">
-              <button class="btn btn-primary btn-sm" id="btn-sb-login">Masuk &amp; Sinkronkan</button>
-              <button class="btn btn-outline btn-sm" id="btn-sb-save">Simpan URL &amp; Key</button>
-              <button class="btn btn-soft btn-sm" id="btn-sb-sync">Sinkron Sekarang</button>
-              <button class="btn btn-danger btn-sm" id="btn-sb-logout">Keluar</button>
-            </div>
-            <div class="alert-box" id="sb-alert"></div>
-          </div>
-
-          <!-- Kategori Kustom -->
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Kategori Kustom</h3>
-                <p class="card-sub">Ketuk kategori untuk edit • Tersinkron antar perangkat</p>
-              </div>
-              <button class="btn btn-primary btn-sm" id="btn-add-cat">+ Tambah Kategori</button>
-            </div>
-            <div id="set-cat-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-          </div>
-
-          <!-- Dabo 1.0 AI Settings -->
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Dabo 1.0 (Asisten AI)</h3>
-                <p class="card-sub">Gemini API opsional + parser lokal offline</p>
-              </div>
-              <span class="badge badge-warn" id="set-ai-badge" data-aimodebtn="1" style="cursor:pointer;">Mode Lokal</span>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Gemini API Key (Opsional, lokal di HP ini)</label><input class="input" type="password" id="set-ai-key" placeholder="AIza..." /></div>
-              <div class="field">
-                <label>Model Gemini</label>
-                <select class="select" id="set-ai-model">
-                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Cepat &amp; Default)</option>
-                  <option value="gemini-3.8-flash">gemini-3.8-flash (Seimbang)</option>
-                  <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-                  <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
-                  <option value="gemini-4-hydrogen">gemini-4-hydrogen (Penalaran)</option>
-                </select>
-              </div>
-            </div>
-            <div class="row" style="margin-top:12px;">
-              <button class="btn btn-primary btn-sm" id="btn-ai-save">Simpan Pengaturan AI</button>
-              <button class="btn btn-outline btn-sm" id="btn-ai-models">🔄 Cek &amp; Muat Model</button>
-            </div>
-            <div class="alert-box" id="ai-alert"></div>
-          </div>
-
-          <!-- Backup -->
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <h3 class="card-title">Backup &amp; Cadangan Lokal</h3>
-                <p class="card-sub">Ekspor/impor data dalam format JSON</p>
-              </div>
-            </div>
-            <div class="row">
-              <button class="btn btn-outline btn-sm" id="btn-export">⬇ Ekspor JSON</button>
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;">⬆ Impor JSON<input type="file" id="inp-import" accept="application/json" style="display:none;" /></label>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
-
-    <!-- Bottom Nav (Mobile) -->
-    <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="dash"><span class="ico">🏠</span>Beranda</button>
-      <button class="bnav-btn" data-tab="tx"><span class="ico">🧾</span>Transaksi</button>
-      <button class="bnav-btn" data-tab="budget"><span class="ico">📊</span>Budget</button>
-      <button class="bnav-btn" data-tab="savings"><span class="ico">🎯</span>Tabungan</button>
-      <button class="bnav-btn" data-tab="settings"><span class="ico">⚙️</span>Setelan</button>
-    </nav>
-
-    <!-- Floating AI Button -->
-    <button class="fab-ai" id="btn-open-ai">✨ Dabo 1.0</button>
   </div>
+</div>
 
-  <!-- Modal: Transaksi -->
-  <div class="modal-bg" id="tx-modal">
-    <div class="modal">
-      <div class="modal-hd">
-        <h3 class="modal-title" id="tx-modal-title">Catat Transaksi</h3>
-        <button class="icon-btn" data-close="tx-modal">✕</button>
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bnav-btn active" data-tab="dashboard"><span>🏠</span>Beranda</button>
+  <button class="bnav-btn" data-tab="tx"><span>📋</span>Transaksi</button>
+  <button class="bnav-btn" data-tab="budget"><span>📊</span>Budget</button>
+  <button class="bnav-btn" data-tab="savings"><span>🏦</span>Tabungan</button>
+  <button class="bnav-btn" data-tab="settings"><span>⚙️</span>Setelan</button>
+</nav>
+
+<button class="fab-ai" onclick="openAIDrawer()">✨ Dabo 1.0</button>
+
+<!-- AI Drawer Modal -->
+<div class="modal-bg hidden" id="modal-ai" onclick="if(event.target===this)closeModal('modal-ai')">
+  <div class="modal modal-ai">
+    <div class="ai-head">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <strong>✨ Dabo 1.0</strong>
+        <span class="badge badge-ai" id="ai-drawer-badge" onclick="onClickAIBadge()">Mode Lokal</span>
       </div>
-      <div class="seg" style="margin-bottom:12px;">
-        <button type="button" data-txtype="expense" class="active">Pengeluaran</button>
-        <button type="button" data-txtype="income">Pemasukan</button>
-        <button type="button" data-txtype="savings">Tabungan</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="grid-2">
-          <div class="field"><label>Nominal (Rp)</label><input class="input" type="number" id="tx-amt" placeholder="50000" /></div>
-          <div class="field"><label>Tanggal</label><input class="input" type="date" id="tx-date" /></div>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <div class="row-between"><label>Kategori</label><button type="button" id="tx-quick-addcat" style="border:0;background:none;color:var(--primary);font-size:11.5px;font-weight:700;cursor:pointer;padding:0;">+ Tambah</button></div>
-            <select class="select" id="tx-cat"></select>
-          </div>
-          <div class="field">
-            <label>Profil / Sumber</label>
-            <select class="select" id="tx-owner">
-              <option value="me">Saya</option>
-              <option value="wife">Istri</option>
-            </select>
-          </div>
-        </div>
-        <div class="field" id="tx-goal-wrap" style="display:none;">
-          <label>Masuk ke Target Tabungan</label>
-          <select class="select" id="tx-goal"></select>
-        </div>
-        <div class="field"><label>Catatan</label><input class="input" id="tx-note" placeholder="mis. Kopi susu, belanja mingguan..." /></div>
-        <div class="field">
-          <label>Foto Struk (Opsional)</label>
-          <input class="input" type="file" id="tx-rcpt" accept="image/*" />
-          <img id="tx-rcpt-prev" class="rcpt-prev" style="display:none;" alt="Preview struk" />
-        </div>
-        <div class="row-between" style="margin-top:6px;">
-          <button type="button" class="btn btn-danger btn-sm" id="btn-tx-del" style="display:none;">Hapus</button>
-          <div class="row" style="margin-left:auto;">
-            <button type="button" class="btn btn-outline" data-close="tx-modal">Batal</button>
-            <button type="button" class="btn btn-primary" id="btn-tx-save">Simpan</button>
-          </div>
-        </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn btn-soft btn-sm" onclick="clearAIChat()">Bersihkan</button>
+        <button class="icon-btn" onclick="closeModal('modal-ai')">✕</button>
       </div>
     </div>
-  </div>
-
-  <!-- Modal: Kategori -->
-  <div class="modal-bg" id="cat-modal">
-    <div class="modal">
-      <div class="modal-hd">
-        <h3 class="modal-title" id="cat-modal-title">Tambah Kategori</h3>
-        <button class="icon-btn" data-close="cat-modal">✕</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="field"><label>Nama Kategori</label><input class="input" id="cat-name" placeholder="mis. Langganan, Anak, Kopi" /></div>
-        <div class="grid-2">
-          <div class="field"><label>Emoji</label><input class="input" id="cat-emoji" maxlength="4" value="🏷️" /></div>
-          <div class="field"><label>Warna Label</label><input class="input" type="color" id="cat-color" value="#0d9488" style="height:42px;padding:4px;" /></div>
-        </div>
-        <div class="field"><label>Pilih Cepat Emoji</label><div class="chip-wrap" id="cat-emoji-grid"></div></div>
-        <div class="grid-2">
-          <div class="field">
-            <label>Tipe</label>
-            <select class="select" id="cat-type">
-              <option value="expense">Pengeluaran</option>
-              <option value="income">Pemasukan</option>
-            </select>
-          </div>
-          <div class="field" id="cat-group-wrap">
-            <label>Grup Budget</label>
-            <select class="select" id="cat-group">
-              <option value="needs">Kebutuhan (Needs)</option>
-              <option value="wants">Keinginan (Wants)</option>
-            </select>
-          </div>
-        </div>
-        <div class="row-between" style="margin-top:6px;">
-          <button type="button" class="btn btn-danger btn-sm" id="btn-cat-del" style="display:none;">Hapus</button>
-          <div class="row" style="margin-left:auto;">
-            <button type="button" class="btn btn-outline" data-close="cat-modal">Batal</button>
-            <button type="button" class="btn btn-primary" id="btn-cat-save">Simpan</button>
-          </div>
-        </div>
-      </div>
+    <div class="ai-body" id="ai-body-drawer"></div>
+    <div class="ai-prompts">
+      <button class="chip" onclick="quickAI('Bantu buatkan rencana budget dari gaji kami sekarang', 'drawer')">📊 Rencana budget</button>
+      <button class="chip" onclick="quickAI('Evaluasi pengeluaran periode ini', 'drawer')">💡 Evaluasi</button>
+      <button class="chip" onclick="quickAI('Tambah kategori pengeluaran Langganan emoji 📱 grup wants', 'drawer')">➕ Kategori</button>
+    </div>
+    <div class="ai-foot">
+      <input type="file" id="ai-img-drawer" accept="image/*" class="hidden" onchange="handleAIImage(event)" />
+      <button class="icon-btn" title="Foto Struk" onclick="$('ai-img-drawer').click()">📷</button>
+      <input class="input" id="ai-input-drawer" placeholder="Catat transaksi, kelola kategori, atau tanya Dabo..." onkeydown="if(event.key==='Enter')sendAIMessage('drawer')" />
+      <button class="btn btn-accent" onclick="sendAIMessage('drawer')">Kirim</button>
     </div>
   </div>
+</div>
 
-  <!-- Modal: Target Tabungan -->
-  <div class="modal-bg" id="goal-modal">
-    <div class="modal">
-      <div class="modal-hd">
-        <h3 class="modal-title" id="goal-modal-title">Target Tabungan</h3>
-        <button class="icon-btn" data-close="goal-modal">✕</button>
+<!-- Transaction Modal -->
+<div class="modal-bg hidden" id="modal-tx" onclick="if(event.target===this)closeModal('modal-tx')">
+  <div class="modal">
+    <div class="card-h">
+      <h3 class="card-title" id="tx-modal-title">Catat Transaksi</h3>
+      <button class="icon-btn" onclick="closeModal('modal-tx')">✕</button>
+    </div>
+    <input type="hidden" id="tx-id" />
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field">
+        <label>Tipe</label>
+        <select class="select" id="tx-type" onchange="fillTxCatOptions()">
+          <option value="expense">Pengeluaran</option>
+          <option value="income">Pemasukan</option>
+          <option value="savings">Tabungan</option>
+        </select>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="field"><label>Nama Target</label><input class="input" id="goal-name" placeholder="mis. Dana Darurat, Liburan" /></div>
-        <div class="grid-2">
-          <div class="field"><label>Emoji</label><input class="input" id="goal-emoji" value="🎯" maxlength="4" /></div>
-          <div class="field"><label>Target Nominal (Rp)</label><input class="input" type="number" id="goal-target" placeholder="10000000" /></div>
-        </div>
-        <div class="field"><label>Saldo Terkumpul (Rp)</label><input class="input" type="number" id="goal-current" placeholder="0" /></div>
-        <div class="row-between" style="margin-top:6px;">
-          <button type="button" class="btn btn-danger btn-sm" id="btn-goal-del" style="display:none;">Hapus</button>
-          <div class="row" style="margin-left:auto;">
-            <button type="button" class="btn btn-outline" data-close="goal-modal">Batal</button>
-            <button type="button" class="btn btn-primary" id="btn-goal-save">Simpan</button>
-          </div>
-        </div>
+      <div class="field">
+        <label>Pemilik Dana</label>
+        <select class="select" id="tx-owner">
+          <option value="me">Saya</option>
+          <option value="wife">Istri</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nominal (Rp)</label>
+        <input class="input" type="number" id="tx-amount" placeholder="50000" />
+      </div>
+      <div class="field">
+        <label>Tanggal</label>
+        <input class="input" type="date" id="tx-date" />
       </div>
     </div>
-  </div>
-
-  <!-- Modal: AI Drawer -->
-  <div class="modal-bg" id="ai-drawer">
-    <div class="modal" style="height:82vh;display:flex;flex-direction:column;">
-      <div class="modal-hd" style="margin-bottom:8px;">
-        <div class="row">
-          <h3 class="modal-title">✨ Dabo 1.0</h3>
-          <span class="badge badge-warn" id="ai-drawer-badge" data-aimodebtn="1" style="cursor:pointer;" title="Ketuk untuk atur / kembali ke Gemini API">Mode Lokal</span>
-        </div>
-        <button class="icon-btn" data-close="ai-drawer">✕</button>
-      </div>
-      <div id="ai-drawer-host" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Kategori</label>
+      <select class="select" id="tx-cat"></select>
+    </div>
+    <div class="field" style="margin-bottom:10px;" id="tx-goal-wrap">
+      <label>Target Tabungan (opsional)</label>
+      <select class="select" id="tx-goal"></select>
+    </div>
+    <div class="field" style="margin-bottom:14px;">
+      <label>Catatan</label>
+      <input class="input" id="tx-note" placeholder="Contoh: Kopi susu & makan siang" />
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-soft" onclick="closeModal('modal-tx')">Batal</button>
+      <button class="btn btn-primary" onclick="saveTx()">Simpan</button>
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      const STORE_KEY = "jfinance_state_v2";
-      const DEV_KEY = "jfinance_device_v2";
-      const DIRTY_KEY = "jfinance_dirty_v2";
-      const CAT_EMOJIS = ["🍜","☕","🛒","⚡","⛽","🏥","🛍️","🏠","📱","🎓","🚗","✈️","🎮","💊","👕","🐾","👶","🎉","💇","🏋️","💼","🎁","💰","📈","🧾","🔧","📦","🏷️"];
-
-      const $ = (id) => document.getElementById(id);
-      const uid = (p) => (p || "id") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
-      const todayISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-      const fmtRp = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
-      const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-      const defaultState = () => ({
-        profiles: {
-          me: { name: "Saya", salary: 16000000, payday: 25 },
-          wife: { name: "Istri", salary: 8000000, payday: 5 }
-        },
-        categories: [
-          { id: "c_groc", name: "Belanja Dapur", emoji: "🛒", color: "#0d9488", type: "expense", group: "needs" },
-          { id: "c_bill", name: "Tagihan & Listrik", emoji: "⚡", color: "#d97706", type: "expense", group: "needs" },
-          { id: "c_trans", name: "Transport & Bensin", emoji: "⛽", color: "#2563eb", type: "expense", group: "needs" },
-          { id: "c_health", name: "Kesehatan", emoji: "🏥", color: "#059669", type: "expense", group: "needs" },
-          { id: "c_food", name: "Makan & Minum", emoji: "🍜", color: "#ea580c", type: "expense", group: "wants" },
-          { id: "c_shop", name: "Belanja & Hobi", emoji: "🛍️", color: "#db2777", type: "expense", group: "wants" },
-          { id: "c_other", name: "Lainnya", emoji: "📦", color: "#475569", type: "expense", group: "wants" },
-          { id: "c_sal", name: "Gaji", emoji: "💼", color: "#16a34a", type: "income" },
-          { id: "c_bonus", name: "Bonus & THR", emoji: "🎁", color: "#7c3aed", type: "income" },
-          { id: "c_inc_o", name: "Pemasukan Lain", emoji: "💰", color: "#0891b2", type: "income" }
-        ],
-        transactions: [],
-        budgets: {},
-        goals: [
-          { id: "g_emerg", name: "Dana Darurat", emoji: "🛡️", target: 30000000, current: 0 }
-        ],
-        receipts: {}
-      });
-
-      const defaultDevice = () => ({
-        dark: false,
-        aiKey: "",
-        aiModel: "gemini-3.5-flash-lite",
-        aiAutoSave: false,
-        sbUrl: "https://asgjnfuzeaknwfdyfgte.supabase.co",
-        sbKey: "sb_publishable_AoToXSXhL4XSZcBAQ1yFEA_qytOYfvd",
-        sbEmail: "",
-        sbToken: "",
-        sbRefresh: "",
-        sbUserId: "",
-        sbHouseholdId: "",
-        sbDisplayName: ""
-      });
-
-      let state = loadJSON(STORE_KEY, defaultState());
-      let device = Object.assign(defaultDevice(), loadJSON(DEV_KEY, {}));
-      if (!device.sbUrl) device.sbUrl = "https://asgjnfuzeaknwfdyfgte.supabase.co";
-      if (!device.sbKey) device.sbKey = "sb_publishable_AoToXSXhL4XSZcBAQ1yFEA_qytOYfvd";
-      let dirtyMap = loadJSON(DIRTY_KEY, {});
-      let editingTxId = null, editingTxType = "expense", pendingRcptUrl = null;
-      let editingCatId = null, catReturnToTx = false;
-      let editingGoalId = null;
-      let aiDrawerOpen = false;
-      let lastAutoSavedIds = [];
-      let aiMessages = [
-        {
-          id: uid("m"),
-          role: "ai",
-          text: "Halo! Aku Dabo 1.0, asisten keuangan J.finance. Kamu bisa:\n• Catat transaksi: \"Kopi 25rb dan makan siang 45rb\"\n• Minta rencana budget: \"Bantu buatkan budget dari gaji kami\"\n• Kelola kategori/master data atau ngobrol santai!"
-        }
-      ];
-
-      // Auto-migrate retired Gemini models
-      if (["gemini-2.5-flash", "gemini-2.0-flash"].includes(device.aiModel)) device.aiModel = "gemini-3.5-flash-lite";
-      if (device.aiModel === "gemini-2.5-pro") device.aiModel = "gemini-3.8-flash";
-
-      function loadJSON(k, fallback) {
-        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
-      }
-      function saveData() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
-      }
-      function saveDevice() {
-        try { localStorage.setItem(DEV_KEY, JSON.stringify(device)); } catch {}
-      }
-      function saveDirty() {
-        try { localStorage.setItem(DIRTY_KEY, JSON.stringify(dirtyMap)); } catch {}
-      }
-
-      let toastTimer = null;
-      function toast(msg) {
-        const t = $("toast");
-        t.textContent = msg;
-        t.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
-      }
-
-      function showAlert(id, msg, ok) {
-        const el = $(id);
-        if (!el) return;
-        if (!msg) { el.className = "alert-box"; el.textContent = ""; return; }
-        el.textContent = msg;
-        el.className = "alert-box show " + (ok ? "alert-ok" : "alert-err");
-      }
-
-      function applyTheme() {
-        document.documentElement.classList.toggle("dark", !!device.dark);
-        $("btn-theme").textContent = device.dark ? "☀️" : "🌙";
-      }
-
-      function openModal(id) { $(id).classList.add("open"); }
-      function closeModal(id) {
-        $(id).classList.remove("open");
-        if (id === "ai-drawer") aiDrawerOpen = false;
-      }
-
-      const TAB_TITLES = {
-        dash: "Beranda",
-        tx: "Transaksi",
-        budget: "Budget",
-        savings: "Tabungan",
-        ai: "Dabo 1.0",
-        settings: "Setelan"
-      };
-      function switchTab(tab) {
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        const target = $("view-" + tab);
-        if (target) target.classList.add("active");
-        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-        $("page-title").textContent = TAB_TITLES[tab] || "J.finance";
-        if (tab === "ai") renderAI("ai-tab-host");
-        if (tab === "budget") renderBudget();
-        if (tab === "settings") renderSettings();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function currentPeriod() {
-        const now = new Date();
-        const ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
-        return ym;
-      }
-      function getCat(id) {
-        return state.categories.find((c) => c.id === id) || { id: id || "other", name: "Lainnya", emoji: "📦", color: "#64748b", type: "expense", group: "wants" };
-      }
-
-      /* ============ SYNC ENGINE (SUPABASE) ============ */
-      function cleanUrl(u) {
-        let s = (u || "").trim();
-        if (!s) return "";
-        if (!/^https?:\/\//i.test(s)) s = "https://" + s;
-        try {
-          const parsed = new URL(s);
-          return parsed.origin;
-        } catch {
-          return s.replace(/\/rest\/v1\/?.*$/i, "").replace(/\/+$/, "");
-        }
-      }
-
-      function updateSyncBadge(status, label) {
-        const map = { ok: "badge-ok", warn: "badge-warn", bad: "badge-bad", muted: "badge-muted" };
-        const cls = "badge " + (map[status] || "badge-muted");
-        const txt = label || (status === "ok" ? "Tersinkron" : status === "bad" ? "Error" : "Lokal");
-        ["sync-badge", "sb-badge"].forEach((id) => {
-          const el = $(id);
-          if (!el) return;
-          el.className = cls;
-          el.innerHTML = '<span class="dot"></span> ' + esc(txt);
-        });
-        const sub = $("sb-status-sub");
-        if (sub) {
-          sub.textContent = device.sbEmail && device.sbToken
-            ? "Terhubung sebagai " + (device.sbDisplayName ? device.sbDisplayName + " (" + device.sbEmail + ")" : device.sbEmail)
-            : "Sinkronisasi data & foto struk antara 2 HP";
-        }
-      }
-
-      const SyncEngine = {
-        syncing: false,
-        timer: null,
-        markDirty(entity, id, payload, deleted) {
-          dirtyMap[entity + ":" + id] = { entity, id, payload, deleted: !!deleted, updated_at: new Date().toISOString() };
-          saveDirty();
-          if (device.sbToken && device.sbHouseholdId) {
-            this.syncNow(true).catch(() => {});
-          }
-        },
-        startAutoSync() {
-          if (this.timer) clearInterval(this.timer);
-          this.timer = setInterval(() => {
-            if (!document.hidden && device.sbToken && device.sbHouseholdId) {
-              this.syncNow(true).catch(() => {});
-            }
-          }, 15000);
-        },
-        async login(url, key, email, password) {
-          const base = cleanUrl(url);
-          if (!base || !key || !email || !password) throw new Error("Lengkapi URL, Anon Key, Email, dan Password.");
-          const res = await fetch(base + "/auth/v1/token?grant_type=password", {
-            method: "POST",
-            headers: { "apikey": key, "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error("Login gagal (" + res.status + "): " + (data.error_description || data.msg || data.message || "Periksa email/password"));
-          device.sbUrl = base;
-          device.sbKey = key;
-          device.sbEmail = email;
-          device.sbToken = data.access_token;
-          device.sbRefresh = data.refresh_token || "";
-          device.sbUserId = data.user ? data.user.id : "";
-
-          const mRes = await fetch(base + "/rest/v1/household_members?select=household_id,display_name&user_id=eq." + encodeURIComponent(device.sbUserId), {
-            headers: { "apikey": key, "Authorization": "Bearer " + device.sbToken }
-          });
-          const mText = await mRes.text();
-          if (!mRes.ok) {
-            throw new Error("Cek household_members gagal (" + mRes.status + "): " + mText);
-          }
-          const rows = JSON.parse(mText || "[]");
-          if (!rows.length) {
-            throw new Error("Akun belum terdaftar di tabel public.household_members.");
-          }
-          device.sbHouseholdId = rows[0].household_id;
-          device.sbDisplayName = rows[0].display_name || email.split("@")[0];
-          saveDevice();
-          updateSyncBadge("ok", "Tersinkron");
-          await this.syncNow(false);
-        },
-        async syncNow(silent) {
-          if (this.syncing) return;
-          if (!device.sbUrl || !device.sbKey || !device.sbToken || !device.sbHouseholdId) {
-            if (!silent) toast("Silakan masuk Cloud Sync terlebih dahulu.");
-            return;
-          }
-          this.syncing = true;
-          try {
-            const base = cleanUrl(device.sbUrl);
-            const hdrs = {
-              "apikey": device.sbKey,
-              "Authorization": "Bearer " + device.sbToken,
-              "Content-Type": "application/json",
-              "Prefer": "resolution=merge-duplicates"
-            };
-            const keys = Object.keys(dirtyMap);
-            for (const k of keys) {
-              const d = dirtyMap[k];
-              const up = await fetch(base + "/rest/v1/sync_records?on_conflict=household_id,entity_type,record_id", {
-                method: "POST",
-                headers: hdrs,
-                body: JSON.stringify({
-                  household_id: device.sbHouseholdId,
-                  entity_type: d.entity,
-                  record_id: d.id,
-                  payload: d.payload,
-                  is_deleted: d.deleted,
-                  updated_at: d.updated_at
-                })
-              });
-              if (up.ok) delete dirtyMap[k];
-            }
-            saveDirty();
-
-            const pull = await fetch(base + "/rest/v1/sync_records?select=entity_type,record_id,payload,is_deleted&household_id=eq." + encodeURIComponent(device.sbHouseholdId), {
-              headers: { "apikey": device.sbKey, "Authorization": "Bearer " + device.sbToken }
-            });
-            if (!pull.ok) {
-              const txt = await pull.text();
-              updateSyncBadge("bad", "Error");
-              if (!silent) showAlert("sb-alert", "Gagal tarik data (" + pull.status + "): " + txt, false);
-              return;
-            }
-            const recs = await pull.json();
-            for (const r of recs) {
-              if (r.entity_type === "tx") {
-                state.transactions = state.transactions.filter((t) => t.id !== r.record_id);
-                if (!r.is_deleted && r.payload) state.transactions.push(r.payload);
-              } else if (r.entity_type === "cat") {
-                state.categories = state.categories.filter((c) => c.id !== r.record_id);
-                if (!r.is_deleted && r.payload) state.categories.push(r.payload);
-              } else if (r.entity_type === "goal") {
-                state.goals = state.goals.filter((g) => g.id !== r.record_id);
-                if (!r.is_deleted && r.payload) state.goals.push(r.payload);
-              } else if (r.entity_type === "profile" && !r.is_deleted && r.payload) {
-                state.profiles = r.payload;
-              } else if (r.entity_type === "budget" && !r.is_deleted && r.payload) {
-                state.budgets[r.record_id] = r.payload;
-              }
-            }
-            saveData();
-            updateSyncBadge("ok", "Tersinkron");
-            renderAll();
-            if (!silent) toast("Sinkronisasi Supabase berhasil!");
-          } finally {
-            this.syncing = false;
-          }
-        }
-      };
-
-      /* ============ RENDERERS ============ */
-      function renderAll() {
-        renderDash();
-        renderTxList();
-        renderBudget();
-        renderGoals();
-        renderSettings();
-        updateAIBadge(false);
-        updateSyncBadge(device.sbToken && device.sbHouseholdId ? "ok" : "muted");
-      }
-
-      function renderDash() {
-        const owner = $("dash-owner").value;
-        const ym = currentPeriod();
-        $("hero-period").textContent = "Periode " + ym;
-        const txs = state.transactions.filter((t) => (owner === "all" || t.owner === owner));
-        const inc = txs.filter((t) => t.type === "income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        const exp = txs.filter((t) => t.type === "expense").reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        const sav = txs.filter((t) => t.type === "savings").reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        $("hero-net").textContent = fmtRp(inc - exp - sav);
-        $("hero-inc").textContent = fmtRp(inc);
-        $("hero-exp").textContent = fmtRp(exp);
-        $("hero-sav").textContent = fmtRp(sav);
-
-        const b = state.budgets[ym] || {};
-        const expCats = state.categories.filter((c) => c.type === "expense");
-        const barRows = expCats.slice(0, 5).map((c) => {
-          const target = Number(b[c.id]) || 0;
-          const spent = txs.filter((t) => t.type === "expense" && t.categoryId === c.id).reduce((s, t) => s + (Number(t.amount) || 0), 0);
-          const pct = target > 0 ? Math.min(100, Math.round((spent / target) * 100)) : 0;
-          const col = pct >= 100 ? "var(--bad)" : pct >= 80 ? "var(--warn)" : c.color;
-          return '<div style="margin-bottom:9px;"><div class="row-between" style="font-size:12.5px;margin-bottom:3px;"><span>' + esc(c.emoji + " " + c.name) + '</span><span style="color:var(--muted);">' + fmtRp(spent) + (target > 0 ? " / " + fmtRp(target) : "") + '</span></div><div class="pbar"><div style="width:' + pct + '%;background:' + col + ';"></div></div></div>';
-        }).join("");
-        $("dash-budget-bars").innerHTML = barRows || '<div class="empty">Belum ada kategori pengeluaran.</div>';
-
-        const goalsHtml = state.goals.slice(0, 3).map((g) => {
-          const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
-          return '<div style="margin-bottom:10px;"><div class="row-between" style="font-size:12.5px;margin-bottom:3px;"><strong>' + esc(g.emoji + " " + g.name) + '</strong><span>' + pct + '%</span></div><div class="pbar"><div style="width:' + pct + '%;background:var(--primary);"></div></div><div style="font-size:11px;color:var(--muted);margin-top:2px;">' + fmtRp(g.current) + " dari " + fmtRp(g.target) + '</div></div>';
-        }).join("");
-        $("dash-goals").innerHTML = goalsHtml || '<div class="empty">Belum ada target tabungan.</div>';
-
-        const recent = txs.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 5);
-        $("dash-recent").innerHTML = recent.length ? recent.map(txItemHTML).join("") : '<div class="empty">Belum ada transaksi. Ketuk <strong>+ Catat</strong> atau tanya <strong>Dabo 1.0</strong>!</div>';
-      }
-
-      function txItemHTML(t) {
-        const c = getCat(t.categoryId);
-        const sign = t.type === "income" ? "+" : t.type === "savings" ? "→" : "-";
-        const cls = t.type === "income" ? "amt-inc" : t.type === "savings" ? "amt-sav" : "amt-exp";
-        const ownerName = t.owner === "wife" ? state.profiles.wife.name : state.profiles.me.name;
-        return '<div class="tx-item" data-edittx="' + esc(t.id) + '">' +
-          '<div class="tx-ico" style="background:' + esc(c.color || "#64748b") + '22;">' + esc(t.type === "savings" ? "🎯" : c.emoji) + '</div>' +
-          '<div class="tx-main"><div class="tx-title">' + esc(t.note || (t.type === "savings" ? "Setor Tabungan" : c.name)) + '</div>' +
-          '<div class="tx-meta">' + esc(t.date) + " • " + esc(ownerName) + (t.type !== "savings" ? " • " + esc(c.name) : "") + '</div></div>' +
-          '<div class="tx-amt ' + cls + '">' + sign + " " + fmtRp(t.amount) + '</div></div>';
-      }
-
-      function renderTxList() {
-        const owner = $("tx-filter-owner").value;
-        const type = $("tx-filter-type").value;
-        const q = ($("tx-search").value || "").trim().toLowerCase();
-        const list = state.transactions.filter((t) => {
-          if (owner !== "all" && t.owner !== owner) return false;
-          if (type !== "all" && t.type !== type) return false;
-          if (q && !(t.note || "").toLowerCase().includes(q) && !getCat(t.categoryId).name.toLowerCase().includes(q)) return false;
-          return true;
-        }).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-        $("tx-list-all").innerHTML = list.length ? list.map(txItemHTML).join("") : '<div class="empty">Tidak ada transaksi yang cocok.</div>';
-      }
-
-      function renderBudget() {
-        const ym = currentPeriod();
-        const sal = (Number(state.profiles.me.salary) || 0) + (Number(state.profiles.wife.salary) || 0);
-        $("budget-basis-lbl").textContent = "Estimasi gaji gabungan: " + fmtRp(sal) + " / bulan • Periode " + ym;
-        const b = state.budgets[ym] || {};
-        const expCats = state.categories.filter((c) => c.type === "expense");
-        let nSum = 0, wSum = 0, sSum = Number(b.sav) || 0;
-        const rows = expCats.map((c) => {
-          const val = Number(b[c.id]) || 0;
-          if ((c.group || "wants") === "needs") nSum += val; else wSum += val;
-          return '<div class="row-between" style="padding:9px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card-2);">' +
-            '<div class="row"><span>' + esc(c.emoji) + '</span><strong>' + esc(c.name) + '</strong><span class="badge badge-muted">' + ((c.group || "wants") === "needs" ? "Needs" : "Wants") + '</span></div>' +
-            '<input class="input bud-inp" type="number" data-budkey="' + esc(c.id) + '" value="' + (val || "") + '" placeholder="0" style="max-width:160px;text-align:right;" />' +
-          '</div>';
-        });
-        rows.push('<div class="row-between" style="padding:9px 10px;border:1px solid var(--primary);border-radius:12px;background:var(--primary-soft);">' +
-          '<div class="row"><span>🎯</span><strong>Target Tabungan Bulanan</strong></div>' +
-          '<input class="input bud-inp" type="number" data-budkey="sav" value="' + (sSum || "") + '" placeholder="0" style="max-width:160px;text-align:right;background:var(--card);" />' +
-        '</div>');
-        $("budget-rows").innerHTML = rows.join("");
-        $("bud-needs-sum").textContent = fmtRp(nSum);
-        $("bud-wants-sum").textContent = fmtRp(wSum);
-        $("bud-sav-sum").textContent = fmtRp(sSum);
-      }
-
-      function renderGoals() {
-        $("goals-grid").innerHTML = state.goals.length ? state.goals.map((g) => {
-          const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
-          return '<div class="stat-box" style="cursor:pointer;" data-editgoal="' + esc(g.id) + '">' +
-            '<div class="row-between"><strong>' + esc(g.emoji + " " + g.name) + '</strong><span class="badge badge-ok">' + pct + '%</span></div>' +
-            '<div class="pbar" style="margin:10px 0 6px;"><div style="width:' + pct + '%;background:var(--primary);"></div></div>' +
-            '<div class="row-between" style="font-size:12px;color:var(--muted);"><span>' + fmtRp(g.current) + '</span><span>Target ' + fmtRp(g.target) + '</span></div>' +
-          '</div>';
-        }).join("") : '<div class="empty">Belum ada target tabungan.</div>';
-      }
-
-      function renderSettings() {
-        $("prof-me-name").value = state.profiles.me.name || "Saya";
-        $("prof-me-sal").value = state.profiles.me.salary || 0;
-        $("prof-me-day").value = state.profiles.me.payday || 25;
-        $("prof-wife-name").value = state.profiles.wife.name || "Istri";
-        $("prof-wife-sal").value = state.profiles.wife.salary || 0;
-        $("prof-wife-day").value = state.profiles.wife.payday || 5;
-
-        $("sb-url").value = device.sbUrl || "";
-        $("sb-key").value = device.sbKey || "";
-        $("sb-email").value = device.sbEmail || "";
-
-        $("set-ai-key").value = device.aiKey || "";
-        if ([...$("set-ai-model").options].some((o) => o.value === device.aiModel)) {
-          $("set-ai-model").value = device.aiModel;
-        }
-        $("ai-autosave-chk").checked = !!device.aiAutoSave;
-
-        const renderCatGroup = (title, items) => {
-          const chips = items.map((c) => {
-            const cnt = state.transactions.filter((t) => t.categoryId === c.id).length;
-            return '<div class="chip" data-editcat="' + esc(c.id) + '">' +
-              '<span style="width:9px;height:9px;border-radius:50%;background:' + esc(c.color) + ';"></span>' +
-              '<span>' + esc(c.emoji + " " + c.name) + (cnt > 0 ? " (" + cnt + ")" : "") + '</span>' +
-              '<button type="button" class="x-del" data-delcat="' + esc(c.id) + '" title="Hapus">×</button>' +
-            '</div>';
-          }).join("");
-          return '<div><div style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;">' + esc(title) + " (" + items.length + ')</div>' +
-            '<div class="chip-wrap">' + (chips || '<span style="font-size:12px;color:var(--muted);">Belum ada kategori.</span>') + '</div></div>';
-        };
-        const expNeeds = state.categories.filter((c) => c.type === "expense" && (c.group || "wants") === "needs");
-        const expWants = state.categories.filter((c) => c.type === "expense" && (c.group || "wants") !== "needs");
-        const incCats = state.categories.filter((c) => c.type === "income");
-        $("set-cat-list").innerHTML =
-          renderCatGroup("Pengeluaran • Kebutuhan", expNeeds) +
-          renderCatGroup("Pengeluaran • Keinginan", expWants) +
-          renderCatGroup("Pemasukan", incCats);
-      }
-
-      /* ============ TRANSACTION MODAL ============ */
-      function populateTxCats(selectedId) {
-        const list = state.categories.filter((c) => c.type === (editingTxType === "income" ? "income" : "expense"));
-        $("tx-cat").innerHTML = list.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.emoji + " " + c.name) + '</option>').join("");
-        if (selectedId && list.some((c) => c.id === selectedId)) $("tx-cat").value = selectedId;
-        $("tx-goal-wrap").style.display = editingTxType === "savings" ? "flex" : "none";
-        $("tx-goal").innerHTML = state.goals.map((g) => '<option value="' + esc(g.id) + '">' + esc(g.emoji + " " + g.name) + '</option>').join("");
-      }
-
-      function openTxModal(txId) {
-        editingTxId = txId || null;
-        pendingRcptUrl = null;
-        $("tx-rcpt-prev").style.display = "none";
-        $("tx-rcpt").value = "";
-        if (txId) {
-          const t = state.transactions.find((x) => x.id === txId);
-          if (!t) return;
-          editingTxType = t.type || "expense";
-          $("tx-modal-title").textContent = "Edit Transaksi";
-          $("tx-amt").value = t.amount || "";
-          $("tx-date").value = t.date || todayISO();
-          $("tx-owner").value = t.owner || "me";
-          $("tx-note").value = t.note || "";
-          $("btn-tx-del").style.display = "inline-flex";
-          populateTxCats(t.categoryId);
-          if (t.goalId) $("tx-goal").value = t.goalId;
-          if (t.receiptId && state.receipts[t.receiptId]) {
-            $("tx-rcpt-prev").src = state.receipts[t.receiptId];
-            $("tx-rcpt-prev").style.display = "block";
-          }
-        } else {
-          editingTxType = "expense";
-          $("tx-modal-title").textContent = "Catat Transaksi";
-          $("tx-amt").value = "";
-          $("tx-date").value = todayISO();
-          $("tx-owner").value = "me";
-          $("tx-note").value = "";
-          $("btn-tx-del").style.display = "none";
-          populateTxCats();
-        }
-        document.querySelectorAll("[data-txtype]").forEach((b) => b.classList.toggle("active", b.dataset.txtype === editingTxType));
-        openModal("tx-modal");
-      }
-
-      async function saveTxRecord(tx, rcptDataUrl) {
-        if (rcptDataUrl) {
-          const rid = tx.receiptId || uid("r");
-          state.receipts[rid] = rcptDataUrl;
-          tx.receiptId = rid;
-        }
-        const idx = state.transactions.findIndex((x) => x.id === tx.id);
-        if (idx >= 0) state.transactions[idx] = tx;
-        else state.transactions.push(tx);
-        if (tx.type === "savings" && tx.goalId && idx < 0) {
-          const g = state.goals.find((x) => x.id === tx.goalId);
-          if (g) { g.current = (Number(g.current) || 0) + (Number(tx.amount) || 0); SyncEngine.markDirty("goal", g.id, g, false); }
-        }
-        saveData();
-        SyncEngine.markDirty("tx", tx.id, tx, false);
-      }
-
-      /* ============ CATEGORY MODAL ============ */
-      function openCatModal(catId, returnToTx) {
-        editingCatId = catId || null;
-        catReturnToTx = !!returnToTx;
-        $("cat-emoji-grid").innerHTML = CAT_EMOJIS.map((em) => '<button type="button" class="chip" data-pickem="' + em + '" style="padding:5px 8px;font-size:16px;">' + em + '</button>').join("");
-        if (catId) {
-          const c = state.categories.find((x) => x.id === catId);
-          if (!c) return;
-          $("cat-modal-title").textContent = "Edit Kategori";
-          $("cat-name").value = c.name;
-          $("cat-emoji").value = c.emoji || "🏷️";
-          $("cat-color").value = c.color || "#0d9488";
-          $("cat-type").value = c.type || "expense";
-          $("cat-group").value = c.group || "wants";
-          $("btn-cat-del").style.display = "inline-flex";
-        } else {
-          $("cat-modal-title").textContent = "Tambah Kategori";
-          $("cat-name").value = "";
-          $("cat-emoji").value = "🏷️";
-          $("cat-color").value = "#0d9488";
-          $("cat-type").value = "expense";
-          $("cat-group").value = "wants";
-          $("btn-cat-del").style.display = "none";
-        }
-        $("cat-group-wrap").style.display = $("cat-type").value === "expense" ? "flex" : "none";
-        openModal("cat-modal");
-      }
-
-      function deleteCategory(id) {
-        state.categories = state.categories.filter((c) => c.id !== id);
-        saveData();
-        SyncEngine.markDirty("cat", id, null, true);
-        renderAll();
-        toast("Kategori dihapus.");
-      }
-
-      /* ============ GOAL MODAL ============ */
-      function openGoalModal(goalId) {
-        editingGoalId = goalId || null;
-        if (goalId) {
-          const g = state.goals.find((x) => x.id === goalId);
-          if (!g) return;
-          $("goal-modal-title").textContent = "Edit Target";
-          $("goal-name").value = g.name;
-          $("goal-emoji").value = g.emoji || "🎯";
-          $("goal-target").value = g.target || 0;
-          $("goal-current").value = g.current || 0;
-          $("btn-goal-del").style.display = "inline-flex";
-        } else {
-          $("goal-modal-title").textContent = "Target Baru";
-          $("goal-name").value = "";
-          $("goal-emoji").value = "🎯";
-          $("goal-target").value = "";
-          $("goal-current").value = 0;
-          $("btn-goal-del").style.display = "none";
-        }
-        openModal("goal-modal");
-      }
-
-      /* ============ DABO 1.0 AI ============ */
-      function updateAIBadge(tempLocal) {
-        const hasAI = !!(device.aiKey || "").trim();
-        const isGemini = hasAI && !tempLocal;
-        const lbl = isGemini ? "Gemini API" : (hasAI ? "Mode Lokal (Retry)" : "Mode Lokal");
-        const cls = "badge " + (isGemini ? "badge-ai" : "badge-warn");
-        ["ai-badge", "ai-drawer-badge", "set-ai-badge"].forEach((id) => {
-          const el = $(id);
-          if (!el) return;
-          el.textContent = lbl;
-          el.className = cls;
-        });
-      }
-
-      function parseLocalAI(text) {
-        const items = [];
-        const parts = (text || "").split(/[,;\n]+|\bdan\b/i);
-        for (const p of parts) {
-          const m = p.match(/(\d+(?:[.,]\d+)?)\s*(jt|juta|rb|ribu|k)?/i);
-          if (!m) continue;
-          let amt = parseFloat(m[1].replace(",", "."));
-          const unit = (m[2] || "").toLowerCase();
-          if (unit === "jt" || unit === "juta") amt *= 1000000;
-          else if (unit === "rb" || unit === "ribu" || unit === "k") amt *= 1000;
-          if (amt <= 0) continue;
-          const note = p.replace(m[0], "").trim().replace(/\s+/g, " ") || "Catatan";
-          const lower = p.toLowerCase();
-          const type = /gaji|bonus|thr|terima|masuk/.test(lower) ? "income" : /tabung|simpan|darurat/.test(lower) ? "savings" : "expense";
-          let cat = state.categories.find((c) => c.type === (type === "income" ? "income" : "expense"));
-          if (/kopi|makan|bakso|nasi|snack|minum/.test(lower)) cat = state.categories.find((c) => c.id === "c_food") || cat;
-          else if (/bensin|ojol|grab|gojek|parkir|tol/.test(lower)) cat = state.categories.find((c) => c.id === "c_trans") || cat;
-          else if (/dapur|sayur|beras|indomaret|alfamart|supermarket/.test(lower)) cat = state.categories.find((c) => c.id === "c_groc") || cat;
-          else if (/listrik|pln|air|wifi|internet|pulsa|tagihan/.test(lower)) cat = state.categories.find((c) => c.id === "c_bill") || cat;
-          items.push({
-            type,
-            amount: Math.round(amt),
-            categoryId: cat ? cat.id : "c_other",
-            owner: /istri/.test(lower) ? "wife" : "me",
-            date: todayISO(),
-            note,
-            saved: false
-          });
-        }
-        return items;
-      }
-
-      async function callGeminiAI(userText, img) {
-        const key = (device.aiKey || "").trim();
-        const model = device.aiModel || "gemini-3.5-flash-lite";
-        const catList = state.categories.map((c) => c.id + ": " + c.emoji + " " + c.name + " (" + c.type + (c.type === "expense" ? "/" + (c.group || "wants") : "") + ")").join(", ");
-        const goalList = state.goals.map((g) => g.id + ": " + g.name + " (" + fmtRp(g.current) + "/" + fmtRp(g.target) + ")").join(", ");
-        const sysPrompt =
-          "Kamu adalah Dabo 1.0, asisten keuangan keluarga di aplikasi J.finance. Balas dalam Bahasa Indonesia yang ramah, ringkas, dan praktis.\n" +
-          "Profil gaji: " + state.profiles.me.name + " " + fmtRp(state.profiles.me.salary) + " (tgl " + state.profiles.me.payday + "), " +
-          state.profiles.wife.name + " " + fmtRp(state.profiles.wife.salary) + " (tgl " + state.profiles.wife.payday + ").\n" +
-          "Kategori: " + catList + ".\n" +
-          "Target tabungan: " + goalList + ".\n" +
-          "Tanggal hari ini: " + todayISO() + ".\n" +
-          "BALAS HANYA JSON VALID dengan struktur:\n" +
-          '{"reply":"pesan ramah untuk user","items":[{"type":"expense|income|savings","amount":0,"categoryId":"id","owner":"me|wife","date":"YYYY-MM-DD","note":"keterangan"}],"budgetPlan":{"c_groc":0,"sav":0},"actions":[{"kind":"cat_add|cat_update|cat_delete|goal_add|goal_update|goal_delete|profile_update","data":{}}]}' +
-          "\nKosongkan array/objek jika tidak diperlukan. Jika user hanya ngobrol atau bertanya, isi reply saja.";
-
-        const history = aiMessages
-          .filter((m) => !m.pending && m.text)
-          .slice(-8)
-          .map((m) => ({
-            role: m.role === "user" ? "user" : "model",
-            parts: [{ text: m.text }]
-          }));
-
-        const curParts = [{ text: userText || "Baca foto struk ini dan ekstrak transaksinya." }];
-        if (img && img.dataUrl) {
-          const comma = img.dataUrl.indexOf(",");
-          if (comma > -1) {
-            const mime = (img.dataUrl.slice(5, img.dataUrl.indexOf(";")) || "image/jpeg");
-            curParts.push({ inline_data: { mime_type: mime, data: img.dataUrl.slice(comma + 1) } });
-          }
-        }
-        const contents = history.concat([{ role: "user", parts: curParts }]);
-
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sysPrompt }] },
-            contents,
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const errMsg = (data.error && data.error.message) ? data.error.message : ("Gemini HTTP " + res.status);
-          throw new Error(errMsg);
-        }
-        const cand = data.candidates && data.candidates[0];
-        const parts = (cand && cand.content && cand.content.parts) || [];
-        const raw = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("").trim();
-        const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        try {
-          return JSON.parse(cleaned);
-        } catch {
-          return { reply: cleaned || "Siap!", items: [], actions: [] };
-        }
-      }
-
-      async function sendAIMessage(text, img) {
-        const clean = (text || "").trim();
-        if (!clean && !img) return;
-        const userLabel = clean || "📷 Foto struk dikirim";
-        aiMessages.push({ id: uid("u"), role: "user", text: userLabel });
-        const pendingId = uid("m");
-        aiMessages.push({ id: pendingId, role: "ai", text: "⏳ Dabo sedang berpikir...", pending: true });
-        renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-
-        let reply = "", items = [], actions = [], budgetPlan = null, fellBack = false;
-        try {
-          if ((device.aiKey || "").trim()) {
-            const res = await callGeminiAI(clean, img);
-            updateAIBadge(false);
-            reply = res.reply || "Siap, ada yang bisa dibantu lagi?";
-            items = (res.items || []).map((it) => Object.assign({}, it, {
-              amount: Math.round(Number(it.amount) || 0),
-              date: it.date || todayISO(),
-              saved: false,
-              receiptId: img ? img.id : undefined
-            }));
-            if (Array.isArray(res.actions)) {
-              actions = res.actions.filter((a) => a && a.kind).map((a) => Object.assign({}, a, { applied: false }));
-            }
-            if (res.budgetPlan && typeof res.budgetPlan === "object" && !Array.isArray(res.budgetPlan)) {
-              const cleaned = {};
-              Object.keys(res.budgetPlan).forEach((k) => {
-                const v = Math.round(Number(res.budgetPlan[k]) || 0);
-                if (v >= 0 && (k === "sav" || state.categories.some((c) => c.id === k && c.type === "expense"))) cleaned[k] = v;
-              });
-              if (Object.keys(cleaned).length) budgetPlan = cleaned;
-            }
-          } else {
-            updateAIBadge(true);
-            items = parseLocalAI(clean).map((it) => Object.assign({}, it, { receiptId: img ? img.id : undefined }));
-            reply = items.length
-              ? "Dabo 1.0 (Mode Lokal) menangkap " + items.length + " transaksi. Cek sebelum simpan:"
-              : "Untuk ngobrol bebas, kelola kategori/master data, atau menyusun budget otomatis, silakan masukkan Gemini API Key di Setelan → Dabo 1.0.";
-          }
-        } catch (e) {
-          fellBack = true;
-          updateAIBadge(true);
-          items = parseLocalAI(clean);
-          reply = "Koneksi Gemini bermasalah (" + e.message + "), dialihkan sementara ke Mode Lokal.";
-        }
-
-        let canUndo = false;
-        if (device.aiAutoSave && items.length) {
-          lastAutoSavedIds = [];
-          for (const it of items) {
-            const tx = Object.assign({ id: uid("tx") }, it);
-            delete tx.saved;
-            await saveTxRecord(tx, img ? img.dataUrl : null);
-            it.saved = true;
-            lastAutoSavedIds.push(tx.id);
-          }
-          canUndo = true;
-          reply = "Berhasil menyimpan otomatis " + items.length + " transaksi!";
-          renderAll();
-        }
-        aiMessages = aiMessages.filter((m) => m.id !== pendingId);
-        aiMessages.push({
-          id: uid("m"),
-          role: "ai",
-          text: reply,
-          items,
-          actions,
-          budgetPlan,
-          budgetApplied: false,
-          canUndo,
-          imgObj: img,
-          fellBack,
-          retryText: fellBack ? clean : ""
-        });
-        renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-      }
-
-      function applyAIAction(a) {
-        const d = a.data || {};
-        if (a.kind === "cat_add") {
-          const cat = { id: uid("c"), name: d.name || "Kategori Baru", emoji: d.emoji || "🏷️", color: d.color || "#0d9488", type: d.type === "income" ? "income" : "expense", group: d.group === "needs" ? "needs" : "wants" };
-          state.categories.push(cat);
-          SyncEngine.markDirty("cat", cat.id, cat, false);
-        } else if (a.kind === "cat_update" && d.id) {
-          const c = state.categories.find((x) => x.id === d.id);
-          if (c) { Object.assign(c, d); SyncEngine.markDirty("cat", c.id, c, false); }
-        } else if (a.kind === "cat_delete" && d.id) {
-          deleteCategory(d.id);
-        } else if (a.kind === "goal_add") {
-          const g = { id: uid("g"), name: d.name || "Target Baru", emoji: d.emoji || "🎯", target: Number(d.target) || 1000000, current: Number(d.current) || 0 };
-          state.goals.push(g);
-          SyncEngine.markDirty("goal", g.id, g, false);
-        } else if (a.kind === "goal_update" && d.id) {
-          const g = state.goals.find((x) => x.id === d.id);
-          if (g) { Object.assign(g, d); SyncEngine.markDirty("goal", g.id, g, false); }
-        } else if (a.kind === "goal_delete" && d.id) {
-          state.goals = state.goals.filter((g) => g.id !== d.id);
-          SyncEngine.markDirty("goal", d.id, null, true);
-        } else if (a.kind === "profile_update") {
-          const who = d.who === "wife" ? "wife" : "me";
-          if (d.name) state.profiles[who].name = d.name;
-          if (d.salary != null) state.profiles[who].salary = Number(d.salary) || 0;
-          if (d.payday != null) state.profiles[who].payday = Math.min(31, Math.max(1, Number(d.payday) || 1));
-          SyncEngine.markDirty("profile", "main", state.profiles, false);
-        }
-        saveData();
-        a.applied = true;
-        renderAll();
-        toast("Perubahan master data diterapkan!");
-      }
-
-      function renderAI(hostId) {
-        const host = $(hostId);
-        if (!host) return;
-        const msgHtml = aiMessages.map((m) => {
-          if (m.role === "user") return '<div class="msg user">' + esc(m.text) + '</div>';
-          if (m.pending) return '<div class="msg ai pending">' + esc(m.text) + '</div>';
-
-          const cards = (m.items || []).map((it, idx) => {
-            const c = getCat(it.categoryId);
-            return '<div class="ai-card"><div><strong>' + esc(it.note || c.name) + '</strong><div style="font-size:11.5px;color:var(--muted);">' + esc(c.emoji + " " + c.name) + " • " + fmtRp(it.amount) + '</div></div>' +
-              (it.saved ? '<span class="badge badge-ok">Tersimpan</span>' : '<button type="button" class="btn btn-primary btn-sm" data-aisave="' + esc(m.id) + ":" + idx + '">Simpan</button>') +
-            '</div>';
-          }).join("");
-          const unsaved = (m.items || []).filter((x) => !x.saved).length;
-          const bulkBtn = unsaved > 1 ? '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;width:100%;" data-aisaveall="' + esc(m.id) + '">Simpan Semua (' + unsaved + ')</button>' : "";
-          const actionCards = (m.actions || []).map((a, idx) =>
-            '<div class="ai-card"><div><strong>' + esc(a.kind) + '</strong><div style="font-size:11.5px;color:var(--muted);">' + esc((a.data && a.data.name) || JSON.stringify(a.data || {})) + '</div></div>' +
-            (a.applied ? '<span class="badge badge-ok">Diterapkan</span>' : '<button type="button" class="btn btn-ai btn-sm" data-aiact="' + esc(m.id) + ":" + idx + '">Terapkan</button>') +
-            '</div>'
-          ).join("");
-          const budBtn = m.budgetPlan
-            ? (m.budgetApplied
-              ? '<div class="badge badge-ok" style="margin-top:8px;">✓ Budget periode ini sudah diterapkan</div>'
-              : '<button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;width:100%;" data-aibud="' + esc(m.id) + '">📊 Terapkan ke Budget Periode Ini</button>')
-            : "";
-          const undoBtn = m.canUndo ? '<button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" data-aiundo="1">↩ Urungkan</button>' : "";
-          const retryBtn = m.fellBack ? '<button type="button" class="btn btn-soft btn-sm" style="margin-top:8px;width:100%;" data-airetry="' + esc(m.id) + '">🔄 Kembali ke Gemini API &amp; Kirim Ulang</button>' : "";
-          return '<div class="msg ai">' + esc(m.text).replace(/\n/g, "<br/>") + cards + bulkBtn + actionCards + budBtn + retryBtn + undoBtn + '</div>';
-        }).join("");
-
-        host.innerHTML =
-          '<div class="ai-shell">' +
-            '<div class="ai-msgs" id="' + hostId + '-msgs">' + msgHtml + '</div>' +
-            '<div class="ai-quick">' +
-              '<button type="button" class="chip" data-quick="Bantu buatkan rencana budget dari gaji kami saat ini">📊 Rencana budget</button>' +
-              '<button type="button" class="chip" data-quick="Tambah kategori pengeluaran Langganan emoji 📱 grup wants">➕ Tambah kategori</button>' +
-              '<button type="button" class="chip" data-quick="Evaluasi pengeluaran kami bulan ini">💡 Evaluasi bulan ini</button>' +
-              '<button type="button" class="chip" data-quick="Kopi 25rb, makan siang 45rb">☕ Kopi &amp; makan</button>' +
-            '</div>' +
-            '<form class="ai-input-row" data-aiform="' + hostId + '">' +
-              '<label class="icon-btn" title="Foto struk" style="cursor:pointer;">📷<input type="file" accept="image/*" style="display:none;" data-aiimg="1" /></label>' +
-              '<input class="input" placeholder="Catat transaksi, kelola kategori, atau tanya Dabo..." />' +
-              '<button type="submit" class="btn btn-ai">Kirim</button>' +
-            '</form>' +
-          '</div>';
-
-        const box = $(hostId + "-msgs");
-        if (box) box.scrollTop = box.scrollHeight;
-      }
-
-      /* ============ EVENT LISTENERS ============ */
-      document.addEventListener("click", async (e) => {
-        const tabBtn = e.target.closest("[data-tab]");
-        if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
-        const gotoBtn = e.target.closest("[data-goto]");
-        if (gotoBtn) { switchTab(gotoBtn.dataset.goto); return; }
-        const closeBtn = e.target.closest("[data-close]");
-        if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
-
-        const txTypeBtn = e.target.closest("[data-txtype]");
-        if (txTypeBtn) {
-          editingTxType = txTypeBtn.dataset.txtype;
-          document.querySelectorAll("[data-txtype]").forEach((b) => b.classList.toggle("active", b === txTypeBtn));
-          populateTxCats();
-          return;
-        }
-        const editTx = e.target.closest("[data-edittx]");
-        if (editTx) { openTxModal(editTx.dataset.edittx); return; }
-
-        const delCat = e.target.closest("[data-delcat]");
-        if (delCat) { e.stopPropagation(); deleteCategory(delCat.dataset.delcat); return; }
-        const editCat = e.target.closest("[data-editcat]");
-        if (editCat) { openCatModal(editCat.dataset.editcat, false); return; }
-        const pickEm = e.target.closest("[data-pickem]");
-        if (pickEm) { $("cat-emoji").value = pickEm.dataset.pickem; return; }
-
-        const editGoal = e.target.closest("[data-editgoal]");
-        if (editGoal) { openGoalModal(editGoal.dataset.editgoal); return; }
-
-        const quick = e.target.closest("[data-quick]");
-        if (quick) { sendAIMessage(quick.dataset.quick, null); return; }
-
-        const aiSave = e.target.closest("[data-aisave]");
-        if (aiSave) {
-          const [mid, idx] = aiSave.dataset.aisave.split(":");
-          const m = aiMessages.find((x) => x.id === mid);
-          if (m && m.items[idx]) {
-            const tx = Object.assign({ id: uid("tx") }, m.items[idx]); delete tx.saved;
-            await saveTxRecord(tx, m.imgObj ? m.imgObj.dataUrl : null);
-            m.items[idx].saved = true;
-            renderAll(); renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-            toast("Transaksi disimpan!");
-          }
-          return;
-        }
-        const aiSaveAll = e.target.closest("[data-aisaveall]");
-        if (aiSaveAll) {
-          const m = aiMessages.find((x) => x.id === aiSaveAll.dataset.aisaveall);
-          if (m) {
-            for (const it of m.items) {
-              if (it.saved) continue;
-              const tx = Object.assign({ id: uid("tx") }, it); delete tx.saved;
-              await saveTxRecord(tx, m.imgObj ? m.imgObj.dataUrl : null);
-              it.saved = true;
-            }
-            renderAll(); renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-            toast("Semua transaksi disimpan!");
-          }
-          return;
-        }
-        const aiAct = e.target.closest("[data-aiact]");
-        if (aiAct) {
-          const [mid, idx] = aiAct.dataset.aiact.split(":");
-          const m = aiMessages.find((x) => x.id === mid);
-          if (m && m.actions && m.actions[idx]) {
-            applyAIAction(m.actions[idx]);
-            renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-          }
-          return;
-        }
-        const aiBud = e.target.closest("[data-aibud]");
-        if (aiBud) {
-          const m = aiMessages.find((x) => x.id === aiBud.dataset.aibud);
-          if (m && m.budgetPlan) {
-            const ym = currentPeriod();
-            state.budgets[ym] = Object.assign({}, state.budgets[ym] || {}, m.budgetPlan);
-            saveData();
-            SyncEngine.markDirty("budget", ym, state.budgets[ym], false);
-            m.budgetApplied = true;
-            renderAll(); renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host");
-            toast("Budget periode " + ym + " diterapkan!");
-          }
-          return;
-        }
-        if (e.target.closest("[data-aiundo]")) {
-          if (!lastAutoSavedIds.length) return;
-          lastAutoSavedIds.forEach((id) => {
-            state.transactions = state.transactions.filter((t) => t.id !== id);
-            SyncEngine.markDirty("tx", id, null, true);
-          });
-          lastAutoSavedIds = [];
-          saveData(); renderAll(); toast("Transaksi otomatis dibatalkan.");
-          return;
-        }
-        const aRetry = e.target.closest("[data-airetry]");
-        if (aRetry) {
-          const m = aiMessages.find((x) => x.id === aRetry.dataset.airetry);
-          if (!m) return;
-          updateAIBadge(false);
-          if (m.retryText || m.imgObj) sendAIMessage(m.retryText, m.imgObj);
-          return;
-        }
-        if (e.target.closest("[data-aimodebtn]")) {
-          if ((device.aiKey || "").trim()) {
-            updateAIBadge(false);
-            toast("Mode dikembalikan ke Gemini API.");
-          } else {
-            closeModal("ai-drawer");
-            switchTab("settings");
-            toast("Masukkan Gemini API Key di Setelan → Dabo 1.0.");
-          }
-          return;
-        }
-      });
-
-      document.addEventListener("submit", (e) => {
-        const form = e.target.closest("[data-aiform]");
-        if (!form) return;
-        e.preventDefault();
-        const inp = form.querySelector(".input");
-        const val = inp.value;
-        inp.value = "";
-        sendAIMessage(val, null);
-      });
-
-      document.addEventListener("change", (e) => {
-        if (e.target.matches("[data-aiimg]") && e.target.files && e.target.files[0]) {
-          const reader = new FileReader();
-          reader.onload = () => sendAIMessage("Baca foto struk ini", { id: uid("r"), dataUrl: reader.result });
-          reader.readAsDataURL(e.target.files[0]);
-        }
-      });
-
-      $("btn-theme").onclick = () => { device.dark = !device.dark; saveDevice(); applyTheme(); };
-      $("btn-add-tx").onclick = () => openTxModal(null);
-      $("btn-open-ai").onclick = () => { aiDrawerOpen = true; updateAIBadge(false); renderAI("ai-drawer-host"); openModal("ai-drawer"); };
-      $("btn-ai-clear").onclick = () => { aiMessages = [{ id: uid("m"), role: "ai", text: "Chat dibersihkan. Ada yang bisa Dabo 1.0 bantu?" }]; renderAI("ai-tab-host"); if (aiDrawerOpen) renderAI("ai-drawer-host"); };
-      $("ai-autosave-chk").onchange = (e) => { device.aiAutoSave = e.target.checked; saveDevice(); };
-
-      $("dash-owner").onchange = renderDash;
-      $("tx-filter-owner").onchange = renderTxList;
-      $("tx-filter-type").onchange = renderTxList;
-      $("tx-search").oninput = renderTxList;
-
-      $("tx-quick-addcat").onclick = () => openCatModal(null, true);
-      $("tx-rcpt").onchange = (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => { pendingRcptUrl = r.result; $("tx-rcpt-prev").src = r.result; $("tx-rcpt-prev").style.display = "block"; };
-        r.readAsDataURL(f);
-      };
-      $("btn-tx-save").onclick = async () => {
-        const amt = Math.round(Number($("tx-amt").value) || 0);
-        if (amt <= 0) { toast("Masukkan nominal lebih dari 0."); return; }
-        const tx = {
-          id: editingTxId || uid("tx"),
-          type: editingTxType,
-          amount: amt,
-          date: $("tx-date").value || todayISO(),
-          categoryId: $("tx-cat").value,
-          owner: $("tx-owner").value,
-          goalId: editingTxType === "savings" ? $("tx-goal").value : undefined,
-          note: ($("tx-note").value || "").trim()
-        };
-        await saveTxRecord(tx, pendingRcptUrl);
-        closeModal("tx-modal");
-        renderAll();
-        toast("Transaksi disimpan!");
-      };
-      $("btn-tx-del").onclick = () => {
-        if (!editingTxId) return;
-        state.transactions = state.transactions.filter((t) => t.id !== editingTxId);
-        saveData();
-        SyncEngine.markDirty("tx", editingTxId, null, true);
-        closeModal("tx-modal");
-        renderAll();
-        toast("Transaksi dihapus.");
-      };
-
-      $("btn-add-cat").onclick = () => openCatModal(null, false);
-      $("btn-bud-add-cat").onclick = () => openCatModal(null, false);
-      $("cat-type").onchange = () => { $("cat-group-wrap").style.display = $("cat-type").value === "expense" ? "flex" : "none"; };
-      $("btn-cat-save").onclick = () => {
-        const name = ($("cat-name").value || "").trim();
-        if (!name) { toast("Nama kategori wajib diisi."); return; }
-        const cat = {
-          id: editingCatId || uid("c"),
-          name,
-          emoji: ($("cat-emoji").value || "🏷️").trim(),
-          color: $("cat-color").value || "#0d9488",
-          type: $("cat-type").value,
-          group: $("cat-type").value === "expense" ? $("cat-group").value : undefined
-        };
-        const idx = state.categories.findIndex((c) => c.id === cat.id);
-        if (idx >= 0) state.categories[idx] = cat; else state.categories.push(cat);
-        saveData();
-        SyncEngine.markDirty("cat", cat.id, cat, false);
-        closeModal("cat-modal");
-        renderAll();
-        if (catReturnToTx) populateTxCats(cat.id);
-        toast("Kategori disimpan!");
-      };
-      $("btn-cat-del").onclick = () => {
-        if (!editingCatId) return;
-        deleteCategory(editingCatId);
-        closeModal("cat-modal");
-      };
-
-      $("btn-budget-auto").onclick = () => {
-        const sal = (Number(state.profiles.me.salary) || 0) + (Number(state.profiles.wife.salary) || 0);
-        const ym = currentPeriod();
-        const needs = state.categories.filter((c) => c.type === "expense" && (c.group || "wants") === "needs");
-        const wants = state.categories.filter((c) => c.type === "expense" && (c.group || "wants") !== "needs");
-        const b = { sav: Math.round(sal * 0.2) };
-        if (needs.length) needs.forEach((c) => { b[c.id] = Math.round((sal * 0.5) / needs.length); });
-        if (wants.length) wants.forEach((c) => { b[c.id] = Math.round((sal * 0.3) / wants.length); });
-        state.budgets[ym] = b;
-        saveData();
-        SyncEngine.markDirty("budget", ym, b, false);
-        renderAll();
-        toast("Budget 50/30/20 diisi otomatis!");
-      };
-      $("btn-budget-save").onclick = () => {
-        const ym = currentPeriod();
-        const b = {};
-        document.querySelectorAll(".bud-inp").forEach((inp) => { b[inp.dataset.budkey] = Math.round(Number(inp.value) || 0); });
-        state.budgets[ym] = b;
-        saveData();
-        SyncEngine.markDirty("budget", ym, b, false);
-        renderAll();
-        toast("Budget disimpan!");
-      };
-
-      $("btn-add-goal").onclick = () => openGoalModal(null);
-      $("btn-goal-save").onclick = () => {
-        const name = ($("goal-name").value || "").trim();
-        if (!name) { toast("Nama target wajib diisi."); return; }
-        const g = {
-          id: editingGoalId || uid("g"),
-          name,
-          emoji: ($("goal-emoji").value || "🎯").trim(),
-          target: Math.round(Number($("goal-target").value) || 0),
-          current: Math.round(Number($("goal-current").value) || 0)
-        };
-        const idx = state.goals.findIndex((x) => x.id === g.id);
-        if (idx >= 0) state.goals[idx] = g; else state.goals.push(g);
-        saveData();
-        SyncEngine.markDirty("goal", g.id, g, false);
-        closeModal("goal-modal");
-        renderAll();
-        toast("Target tabungan disimpan!");
-      };
-      $("btn-goal-del").onclick = () => {
-        if (!editingGoalId) return;
-        state.goals = state.goals.filter((g) => g.id !== editingGoalId);
-        saveData();
-        SyncEngine.markDirty("goal", editingGoalId, null, true);
-        closeModal("goal-modal");
-        renderAll();
-        toast("Target dihapus.");
-      };
-
-      $("btn-save-profiles").onclick = () => {
-        state.profiles.me = { name: $("prof-me-name").value.trim() || "Saya", salary: Number($("prof-me-sal").value) || 0, payday: Math.min(31, Math.max(1, Number($("prof-me-day").value) || 25)) };
-        state.profiles.wife = { name: $("prof-wife-name").value.trim() || "Istri", salary: Number($("prof-wife-sal").value) || 0, payday: Math.min(31, Math.max(1, Number($("prof-wife-day").value) || 5)) };
-        saveData();
-        SyncEngine.markDirty("profile", "main", state.profiles, false);
-        renderAll();
-        toast("Profil gaji disimpan!");
-      };
-
-      $("btn-sb-save").onclick = () => {
-        device.sbUrl = cleanUrl($("sb-url").value);
-        device.sbKey = $("sb-key").value.trim();
-        $("sb-url").value = device.sbUrl;
-        saveDevice();
-        toast("URL & Anon Key disimpan.");
-      };
-      $("btn-sb-login").onclick = async () => {
-        showAlert("sb-alert", "");
-        try {
-          await SyncEngine.login($("sb-url").value, $("sb-key").value.trim(), $("sb-email").value.trim(), $("sb-pass").value);
-          $("sb-url").value = device.sbUrl;
-          showAlert("sb-alert", "Berhasil terhubung sebagai " + (device.sbDisplayName || device.sbEmail) + "!", true);
-        } catch (e) {
-          updateSyncBadge("bad", "Error");
-          showAlert("sb-alert", e.message, false);
-        }
-      };
-      $("btn-sb-sync").onclick = () => SyncEngine.syncNow(false);
-      $("btn-sb-logout").onclick = () => {
-        device.sbToken = ""; device.sbRefresh = ""; device.sbUserId = ""; device.sbHouseholdId = ""; device.sbDisplayName = "";
-        saveDevice(); updateSyncBadge("muted", "Lokal"); showAlert("sb-alert", ""); toast("Keluar dari Cloud Sync.");
-      };
-
-      $("btn-ai-save").onclick = () => {
-        device.aiKey = $("set-ai-key").value.trim();
-        device.aiModel = $("set-ai-model").value;
-        saveDevice();
-        updateAIBadge(false);
-        toast("Pengaturan Dabo 1.0 disimpan!");
-      };
-      $("btn-ai-models").onclick = async () => {
-        const key = ($("set-ai-key").value || device.aiKey || "").trim();
-        if (!key) { showAlert("ai-alert", "Masukkan Gemini API Key terlebih dahulu.", false); return; }
-        showAlert("ai-alert", "Memuat daftar model dari Google...", true);
-        try {
-          const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key));
-          const data = await res.json();
-          if (!res.ok) throw new Error((data.error && data.error.message) || ("HTTP " + res.status));
-          const models = (data.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace("models/", ""));
-          if (models.length) {
-            $("set-ai-model").innerHTML = models.map((id) => '<option value="' + esc(id) + '">' + esc(id) + '</option>').join("");
-            if (models.includes(device.aiModel)) $("set-ai-model").value = device.aiModel;
-            showAlert("ai-alert", "Berhasil memuat " + models.length + " model aktif!", true);
-          } else {
-            showAlert("ai-alert", "Tidak ada model generateContent ditemukan.", false);
-          }
-        } catch (e) {
-          showAlert("ai-alert", "Gagal memuat model: " + e.message, false);
-        }
-      };
-
-      $("btn-export").onclick = () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "jfinance-backup-" + todayISO() + ".json";
-        a.click();
-      };
-      $("inp-import").onchange = (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          try {
-            const parsed = JSON.parse(r.result);
-            if (!parsed || !Array.isArray(parsed.transactions)) throw new Error("Format tidak valid");
-            state = Object.assign(defaultState(), parsed);
-            saveData(); renderAll(); toast("Backup berhasil diimpor!");
-          } catch (err) { toast("Gagal impor: " + err.message); }
-        };
-        r.readAsText(f);
-      };
-
-      // Boot
-      applyTheme();
+</div>
+
+<!-- Category Modal -->
+<div class="modal-bg hidden" id="modal-cat" onclick="if(event.target===this)closeModal('modal-cat')">
+  <div class="modal">
+    <div class="card-h">
+      <h3 class="card-title">Kategori</h3>
+      <button class="icon-btn" onclick="closeModal('modal-cat')">✕</button>
+    </div>
+    <input type="hidden" id="cat-id" />
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field"><label>Nama</label><input class="input" id="cat-name" placeholder="Contoh: Langganan" /></div>
+      <div class="field"><label>Emoji</label><input class="input" id="cat-emoji" placeholder="📱" value="🏷️" /></div>
+      <div class="field">
+        <label>Tipe</label>
+        <select class="select" id="cat-type">
+          <option value="expense">Pengeluaran</option>
+          <option value="income">Pemasukan</option>
+          <option value="savings">Tabungan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Grup 50/30/20</label>
+        <select class="select" id="cat-group">
+          <option value="needs">Kebutuhan (50%)</option>
+          <option value="wants">Keinginan (30%)</option>
+          <option value="savings">Tabungan (20%)</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-soft" onclick="closeModal('modal-cat')">Batal</button>
+      <button class="btn btn-primary" onclick="saveCat()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Goal Modal -->
+<div class="modal-bg hidden" id="modal-goal" onclick="if(event.target===this)closeModal('modal-goal')">
+  <div class="modal">
+    <div class="card-h">
+      <h3 class="card-title">Target Tabungan</h3>
+      <button class="icon-btn" onclick="closeModal('modal-goal')">✕</button>
+    </div>
+    <input type="hidden" id="goal-id" />
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field"><label>Nama Target</label><input class="input" id="goal-name" placeholder="Dana Darurat" /></div>
+      <div class="field"><label>Emoji</label><input class="input" id="goal-emoji" value="🎯" /></div>
+      <div class="field"><label>Target Nominal (Rp)</label><input class="input" type="number" id="goal-target" placeholder="10000000" /></div>
+      <div class="field"><label>Terkumpul Awal (Rp)</label><input class="input" type="number" id="goal-saved" placeholder="0" /></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-soft" onclick="closeModal('modal-goal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveGoal()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONSTANTS & DEFAULTS
+   ========================================================= */
+const DEFAULT_SB_URL = "https://asgjnfuzeaknwfdyfgte.supabase.co";
+const DEFAULT_SB_KEY = "sb_publishable_AoToXSXhL4XSZcBAQ1yFEA_qytOYfvd";
+const DEFAULT_GEMINI_KEY = "";
+const PIGGY_SVG = `<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#bg)"/><circle cx="32" cy="18" r="7" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/><ellipse cx="32" cy="37" rx="18" ry="13" fill="#99f6e4"/><circle cx="48" cy="36" r="5" fill="#5eead4"/><circle cx="49" cy="35" r="1.2" fill="#0f766e"/><circle cx="40" cy="32" r="2" fill="#0f766e"/><rect x="20" y="47" width="5" height="6" rx="2" fill="#5eead4"/><rect x="37" y="47" width="5" height="6" rx="2" fill="#5eead4"/><rect x="27" y="25" width="10" height="2.6" rx="1.3" fill="#0f766e"/></svg>`;
+
+const LS_DATA = "jfinance_data_v3";
+const LS_AI = "jfinance_ai_cfg_v3";
+const LS_SB = "jfinance_sb_cfg_v3";
+const LS_SESSION = "jfinance_sb_session_v3";
+const LS_DARK = "jfinance_dark_v1";
+
+const DEFAULT_CATS = [
+  { id: "c_food", name: "Makan & Minum", emoji: "🍜", type: "expense", group: "needs" },
+  { id: "c_groceries", name: "Belanja Dapur", emoji: "🛒", type: "expense", group: "needs" },
+  { id: "c_transport", name: "Transportasi", emoji: "🚗", type: "expense", group: "needs" },
+  { id: "c_bills", name: "Tagihan & Utilitas", emoji: "💡", type: "expense", group: "needs" },
+  { id: "c_health", name: "Kesehatan", emoji: "💊", type: "expense", group: "needs" },
+  { id: "c_ent", name: "Hiburan", emoji: "🎬", type: "expense", group: "wants" },
+  { id: "c_shop", name: "Belanja Pribadi", emoji: "🛍️", type: "expense", group: "wants" },
+  { id: "c_salary", name: "Gaji", emoji: "💼", type: "income", group: "needs" },
+  { id: "c_bonus", name: "Bonus / Lainnya", emoji: "🎁", type: "income", group: "wants" },
+  { id: "c_save", name: "Setor Tabungan", emoji: "🏦", type: "savings", group: "savings" }
+];
+
+const DEFAULT_DATA = () => ({
+  profiles: {
+    me: { name: "Saya", salary: 10000000, payday: 25, updatedAt: new Date().toISOString() },
+    wife: { name: "Istri", salary: 7000000, payday: 5, updatedAt: new Date().toISOString() }
+  },
+  categories: structuredClone(DEFAULT_CATS),
+  goals: [
+    { id: "g_emerg", name: "Dana Darurat", emoji: "🛡️", target: 30000000, saved: 5000000, updatedAt: new Date().toISOString() }
+  ],
+  budgets: {},
+  tx: [],
+  deleted: []
+});
+
+/* =========================================================
+   HELPERS & STATE
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const uid = (p = "id") => `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+const fmtRp = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const currentMonthKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+};
+
+let state = loadData();
+let activePeriod = currentMonthKey();
+let activeScope = "combined";
+let activeTab = "dashboard";
+let pendingAIImage = null;
+let aiAutoSave = false;
+let lastFallbackPrompt = "";
+let aiMessages = [
+  { role: "bot", text: "Halo! Aku Dabo 1.0, asisten keuangan J.finance. Kamu bisa:\n• Catat transaksi: \"Kopi 25rb dan makan siang 45rb\"\n• Minta rencana budget: \"Bantu buatkan budget dari gaji kami\"\n• Kelola kategori/target/profil gaji atau ngobrol santai!" }
+];
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(LS_DATA);
+    if (!raw) return DEFAULT_DATA();
+    const d = JSON.parse(raw);
+    return {
+      ...DEFAULT_DATA(),
+      ...d,
+      profiles: { ...DEFAULT_DATA().profiles, ...(d.profiles || {}) },
+      categories: Array.isArray(d.categories) && d.categories.length ? d.categories : structuredClone(DEFAULT_CATS),
+      goals: Array.isArray(d.goals) ? d.goals : [],
+      budgets: d.budgets || {},
+      tx: Array.isArray(d.tx) ? d.tx : [],
+      deleted: Array.isArray(d.deleted) ? d.deleted : []
+    };
+  } catch {
+    return DEFAULT_DATA();
+  }
+}
+
+function persist(pushSync = true) {
+  try { localStorage.setItem(LS_DATA, JSON.stringify(state)); } catch {}
+  if (pushSync && window.SyncEngine) SyncEngine.markDirty();
+}
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function getCat(id) {
+  return state.categories.find((c) => c.id === id) || { id, name: "Lainnya", emoji: "🏷️", type: "expense", group: "wants" };
+}
+
+function periodRange(monthKey) {
+  const [y, m] = monthKey.split("-").map(Number);
+  return {
+    start: `${y}-${String(m).padStart(2, "0")}-01`,
+    end: `${y}-${String(m).padStart(2, "0")}-${String(new Date(y, m, 0).getDate()).padStart(2, "0")}`,
+    label: new Date(y, m - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" })
+  };
+}
+
+function shiftPeriod(delta) {
+  const [y, m] = activePeriod.split("-").map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  activePeriod = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  renderAll();
+}
+
+function setScope(sc) {
+  activeScope = sc;
+  document.querySelectorAll("[data-scope]").forEach((b) => b.classList.toggle("active", b.dataset.scope === sc));
+  renderDashboard();
+}
+
+function filteredTx(period = activePeriod, scope = activeScope) {
+  const { start, end } = periodRange(period);
+  return state.tx
+    .filter((t) => !t.deleted && t.date >= start && t.date <= end && (scope === "combined" || t.owner === scope))
+    .sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+}
+
+/* =========================================================
+   NAVIGATION & THEME
+   ========================================================= */
+function goTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-view").forEach((s) => s.classList.toggle("hidden", s.id !== `tab-${tab}`));
+  document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  const titles = { dashboard: "Beranda", tx: "Transaksi", budget: "Budget", savings: "Tabungan", ai: "Dabo 1.0", settings: "Setelan" };
+  $("page-title").textContent = titles[tab] || "J.finance";
+  renderAll();
+}
+
+function toggleDark() {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem(LS_DARK, isDark ? "1" : "0");
+  $("dark-toggle").classList.toggle("on", isDark);
+  $("btn-dark").textContent = isDark ? "☀️" : "🌙";
+}
+
+function openModal(id) { $(id).classList.remove("hidden"); }
+function closeModal(id) { $(id).classList.add("hidden"); }
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function renderAll() {
+  $("chip-me").textContent = state.profiles.me.name || "Saya";
+  $("chip-wife").textContent = state.profiles.wife.name || "Istri";
+  renderDashboard();
+  renderTx();
+  renderBudget();
+  renderGoals();
+  renderSettings();
+  renderAIChat();
+  updateAIBadge();
+}
+
+function renderDashboard() {
+  const pr = periodRange(activePeriod);
+  $("dash-period-label").textContent = pr.label;
+  const list = filteredTx(activePeriod, activeScope);
+  const inc = list.filter((t) => t.type === "income").reduce((s, t) => s + Number(t.amount), 0);
+  const out = list.filter((t) => t.type === "expense").reduce((s, t) => s + Number(t.amount), 0);
+  const sav = list.filter((t) => t.type === "savings").reduce((s, t) => s + Number(t.amount), 0);
+  $("hero-balance").textContent = fmtRp(inc - out - sav);
+  $("hero-in").textContent = fmtRp(inc);
+  $("hero-out").textContent = fmtRp(out);
+  $("hero-sav").textContent = fmtRp(sav);
+
+  // Mini budget
+  const bMap = state.budgets[activePeriod] || {};
+  const totalBudget = Object.values(bMap).reduce((s, v) => s + Number(v || 0), 0);
+  const pct = totalBudget > 0 ? Math.min(100, Math.round((out / totalBudget) * 100)) : 0;
+  $("dash-b-sub").textContent = totalBudget > 0 ? `${fmtRp(out)} dari ${fmtRp(totalBudget)}` : "Belum ada budget periode ini";
+  $("dash-budget-mini").innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
+      <span>Terpakai</span><span>${pct}%</span>
+    </div>
+    <div class="prog ${pct >= 100 ? "over" : pct >= 80 ? "warn" : ""}"><div style="width:${pct}%"></div></div>
+  `;
+
+  // Mini goals
+  $("dash-goals-mini").innerHTML = state.goals.slice(0, 2).map((g) => {
+    const p = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
+    return `<div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;">
+        <span>${escapeHtml(g.emoji)} ${escapeHtml(g.name)}</span><span>${p}%</span>
+      </div>
+      <div class="prog"><div style="width:${p}%"></div></div>
+    </div>`;
+  }).join("") || `<div style="font-size:0.82rem;color:var(--muted);">Belum ada target tabungan.</div>`;
+
+  // Recent
+  const rec = list.slice(0, 5);
+  $("dash-recent").innerHTML = rec.map(txRowHtml).join("") || `<div style="font-size:0.84rem;color:var(--muted);padding:8px 0;">Belum ada transaksi pada periode ini.</div>`;
+}
+
+function txRowHtml(t) {
+  const c = getCat(t.catId);
+  const ownerName = t.owner === "wife" ? state.profiles.wife.name : state.profiles.me.name;
+  const cls = t.type === "income" ? "amt-in" : t.type === "savings" ? "amt-sav" : "amt-out";
+  const sign = t.type === "income" ? "+" : "-";
+  return `<div class="tx-row">
+    <div class="tx-left">
+      <div class="tx-ico">${escapeHtml(c.emoji)}</div>
+      <div style="min-width:0;">
+        <div class="tx-title">${escapeHtml(t.note || c.name)}</div>
+        <div class="tx-meta"><span>${escapeHtml(c.name)}</span><span>•</span><span>${escapeHtml(ownerName)}</span><span>•</span><span>${t.date}</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="tx-amt ${cls}">${sign}${fmtRp(t.amount)}</div>
+      <button class="icon-btn" style="width:30px;height:30px;font-size:0.8rem;" onclick="openTxModal('${t.id}')">✏️</button>
+      <button class="icon-btn" style="width:30px;height:30px;font-size:0.8rem;" onclick="deleteTx('${t.id}')">🗑️</button>
+    </div>
+  </div>`;
+}
+
+function renderTx() {
+  const q = ($("tx-search").value || "").toLowerCase().trim();
+  const ft = $("tx-filter-type").value;
+  const list = filteredTx(activePeriod, "combined").filter((t) => {
+    if (ft !== "all" && t.type !== ft) return false;
+    if (q) {
+      const c = getCat(t.catId);
+      return (t.note || "").toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+    }
+    return true;
+  });
+  $("tx-list").innerHTML = list.map(txRowHtml).join("") || `<div style="font-size:0.85rem;color:var(--muted);padding:10px 0;">Tidak ada transaksi yang cocok.</div>`;
+}
+
+function renderBudget() {
+  const pr = periodRange(activePeriod);
+  $("budget-period-sub").textContent = `Periode: ${pr.label}`;
+  const bMap = state.budgets[activePeriod] || {};
+  const list = filteredTx(activePeriod, "combined");
+  const totalSal = (Number(state.profiles.me.salary) || 0) + (Number(state.profiles.wife.salary) || 0);
+  const expCats = state.categories.filter((c) => c.type === "expense");
+
+  const grpBudget = { needs: 0, wants: 0, savings: 0 };
+  const grpActual = { needs: 0, wants: 0, savings: 0 };
+  expCats.forEach((c) => {
+    const g = c.group || "needs";
+    grpBudget[g] += Number(bMap[c.id] || 0);
+  });
+  list.forEach((t) => {
+    if (t.type === "savings") grpActual.savings += Number(t.amount);
+    else if (t.type === "expense") {
+      const g = getCat(t.catId).group || "needs";
+      grpActual[g] += Number(t.amount);
+    }
+  });
+  grpBudget.savings = Number(bMap["c_save"] || 0);
+
+  $("budget-summary-cards").innerHTML = [
+    ["needs", "Kebutuhan (50%)", Math.round(totalSal * 0.5)],
+    ["wants", "Keinginan (30%)", Math.round(totalSal * 0.3)],
+    ["savings", "Tabungan (20%)", Math.round(totalSal * 0.2)]
+  ].map(([k, label, rec]) => {
+    const b = grpBudget[k] || rec;
+    const a = grpActual[k];
+    const p = b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0;
+    return `<div class="stat-box">
+      <div class="stat-label">${label}</div>
+      <div class="stat-val">${fmtRp(a)}</div>
+      <div style="font-size:0.74rem;color:var(--muted);">Target: ${fmtRp(b)} (${p}%)</div>
+      <div class="prog ${p >= 100 ? "over" : p >= 80 ? "warn" : ""}"><div style="width:${p}%"></div></div>
+    </div>`;
+  }).join("");
+
+  $("budget-cat-list").innerHTML = [...expCats, ...state.categories.filter((c) => c.type === "savings")].map((c) => {
+    const actual = list.filter((t) => t.catId === c.id).reduce((s, t) => s + Number(t.amount), 0);
+    const val = Number(bMap[c.id] || 0);
+    const p = val > 0 ? Math.min(100, Math.round((actual / val) * 100)) : 0;
+    return `<div class="tx-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:700;">
+          <span>${escapeHtml(c.emoji)}</span><span>${escapeHtml(c.name)}</span>
+          <span class="badge">${c.group === "wants" ? "30%" : c.group === "savings" ? "20%" : "50%"}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.78rem;color:var(--muted);">Terpakai: ${fmtRp(actual)}</span>
+          <input class="input" type="number" data-bcat="${c.id}" value="${val || ""}" placeholder="0" style="width:130px;" />
+        </div>
+      </div>
+      <div class="prog ${p >= 100 ? "over" : p >= 80 ? "warn" : ""}"><div style="width:${p}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function apply503020() {
+  const totalSal = (Number(state.profiles.me.salary) || 0) + (Number(state.profiles.wife.salary) || 0);
+  if (totalSal <= 0) return toast("Atur gaji di Setelan terlebih dahulu.");
+  const needsCats = state.categories.filter((c) => c.type === "expense" && (c.group || "needs") === "needs");
+  const wantsCats = state.categories.filter((c) => c.type === "expense" && c.group === "wants");
+  const b = {};
+  needsCats.forEach((c) => b[c.id] = Math.round((totalSal * 0.5) / Math.max(1, needsCats.length) / 1000) * 1000);
+  wantsCats.forEach((c) => b[c.id] = Math.round((totalSal * 0.3) / Math.max(1, wantsCats.length) / 1000) * 1000);
+  b["c_save"] = Math.round((totalSal * 0.2) / 1000) * 1000;
+  state.budgets[activePeriod] = b;
+  persist(true);
+  renderBudget();
+  toast("Auto 50/30/20 diterapkan!");
+}
+
+function saveBudgetFromUI() {
+  const b = {};
+  document.querySelectorAll("[data-bcat]").forEach((inp) => {
+    const v = Number(inp.value) || 0;
+    if (v > 0) b[inp.dataset.bcat] = v;
+  });
+  state.budgets[activePeriod] = b;
+  persist(true);
+  renderAll();
+  toast("Budget periode disimpan!");
+}
+
+function renderGoals() {
+  $("goals-list").innerHTML = state.goals.map((g) => {
+    const p = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
+    return `<div class="stat-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div style="font-weight:800;font-size:0.95rem;">${escapeHtml(g.emoji)} ${escapeHtml(g.name)}</div>
+        <div style="display:flex;gap:4px;">
+          <button class="icon-btn" style="width:28px;height:28px;font-size:0.78rem;" onclick="openGoalModal('${g.id}')">✏️</button>
+          <button class="icon-btn" style="width:28px;height:28px;font-size:0.78rem;" onclick="deleteGoal('${g.id}')">🗑️</button>
+        </div>
+      </div>
+      <div style="font-size:0.85rem;font-weight:700;">${fmtRp(g.saved)} <span style="color:var(--muted);font-weight:500;">/ ${fmtRp(g.target)}</span></div>
+      <div class="prog"><div style="width:${p}%"></div></div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;">${p}% tercapai</div>
+    </div>`;
+  }).join("") || `<div style="font-size:0.85rem;color:var(--muted);">Belum ada target tabungan.</div>`;
+}
+
+function renderSettings() {
+  $("p-me-name").value = state.profiles.me.name || "";
+  $("p-me-salary").value = state.profiles.me.salary || 0;
+  $("p-me-payday").value = state.profiles.me.payday || 25;
+  $("p-wife-name").value = state.profiles.wife.name || "";
+  $("p-wife-salary").value = state.profiles.wife.salary || 0;
+  $("p-wife-payday").value = state.profiles.wife.payday || 5;
+
+  $("settings-cats").innerHTML = state.categories.map((c) => `
+    <div class="tx-row">
+      <div class="tx-left">
+        <div class="tx-ico">${escapeHtml(c.emoji)}</div>
+        <div>
+          <div class="tx-title">${escapeHtml(c.name)}</div>
+          <div class="tx-meta"><span>${c.type}</span><span>•</span><span>${c.group || "needs"}</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" style="width:30px;height:30px;font-size:0.8rem;" onclick="openCatModal('${c.id}')">✏️</button>
+        <button class="icon-btn" style="width:30px;height:30px;font-size:0.8rem;" onclick="deleteCat('${c.id}')">🗑️</button>
+      </div>
+    </div>
+  `).join("");
+
+  const aiCfg = loadAICfg();
+  $("ai-key").value = aiCfg.key || "";
+  if (aiCfg.model) {
+    if (![...$("ai-model").options].some((o) => o.value === aiCfg.model)) {
+      const opt = document.createElement("option");
+      opt.value = aiCfg.model; opt.textContent = aiCfg.model;
+      $("ai-model").appendChild(opt);
+    }
+    $("ai-model").value = aiCfg.model;
+  }
+
+  const sbCfg = SyncEngine.getCfg();
+  $("sb-url").value = sbCfg.url;
+  $("sb-key").value = sbCfg.key;
+}
+
+/* =========================================================
+   CRUD: TX, CATEGORIES, GOALS, PROFILES
+   ========================================================= */
+function fillTxCatOptions(selectedCatId) {
+  const type = $("tx-type").value;
+  const cats = state.categories.filter((c) => c.type === type);
+  $("tx-cat").innerHTML = cats.map((c) => `<option value="${c.id}">${escapeHtml(c.emoji)} ${escapeHtml(c.name)}</option>`).join("");
+  if (selectedCatId) $("tx-cat").value = selectedCatId;
+  $("tx-goal-wrap").classList.toggle("hidden", type !== "savings");
+  $("tx-goal").innerHTML = `<option value="">— Tanpa target —</option>` + state.goals.map((g) => `<option value="${g.id}">${escapeHtml(g.emoji)} ${escapeHtml(g.name)}</option>`).join("");
+}
+
+function openTxModal(id = "") {
+  const t = state.tx.find((x) => x.id === id);
+  $("tx-modal-title").textContent = t ? "Edit Transaksi" : "Catat Transaksi";
+  $("tx-id").value = t ? t.id : "";
+  $("tx-type").value = t ? t.type : "expense";
+  $("tx-owner").value = t ? t.owner : "me";
+  $("tx-amount").value = t ? t.amount : "";
+  $("tx-date").value = t ? t.date : todayISO();
+  $("tx-note").value = t ? t.note : "";
+  fillTxCatOptions(t ? t.catId : null);
+  if (t && t.goalId) $("tx-goal").value = t.goalId;
+  openModal("modal-tx");
+}
+
+function saveTx() {
+  const amount = Number($("tx-amount").value);
+  if (!amount || amount <= 0) return toast("Masukkan nominal yang valid.");
+  const id = $("tx-id").value || uid("tx");
+  const type = $("tx-type").value;
+  const goalId = type === "savings" ? $("tx-goal").value : "";
+  const rec = {
+    id, type, owner: $("tx-owner").value, amount, date: $("tx-date").value || todayISO(),
+    catId: $("tx-cat").value, goalId, note: $("tx-note").value.trim(), updatedAt: new Date().toISOString()
+  };
+  const idx = state.tx.findIndex((x) => x.id === id);
+  if (idx >= 0) state.tx[idx] = rec;
+  else {
+    state.tx.push(rec);
+    if (type === "savings" && goalId) {
+      const g = state.goals.find((x) => x.id === goalId);
+      if (g) { g.saved = Number(g.saved || 0) + amount; g.updatedAt = new Date().toISOString(); }
+    }
+  }
+  persist(true);
+  closeModal("modal-tx");
+  renderAll();
+  toast("Transaksi disimpan!");
+}
+
+function deleteTx(id) {
+  const idx = state.tx.findIndex((x) => x.id === id);
+  if (idx < 0) return;
+  state.tx.splice(idx, 1);
+  state.deleted.push({ type: "tx", id, at: new Date().toISOString() });
+  persist(true);
+  renderAll();
+  toast("Transaksi dihapus.");
+}
+
+function openCatModal(id = "") {
+  const c = state.categories.find((x) => x.id === id);
+  $("cat-id").value = c ? c.id : "";
+  $("cat-name").value = c ? c.name : "";
+  $("cat-emoji").value = c ? c.emoji : "🏷️";
+  $("cat-type").value = c ? c.type : "expense";
+  $("cat-group").value = c ? (c.group || "needs") : "needs";
+  openModal("modal-cat");
+}
+
+function saveCat() {
+  const name = $("cat-name").value.trim();
+  if (!name) return toast("Nama kategori wajib diisi.");
+  const id = $("cat-id").value || uid("c");
+  const rec = { id, name, emoji: $("cat-emoji").value.trim() || "🏷️", type: $("cat-type").value, group: $("cat-group").value, updatedAt: new Date().toISOString() };
+  const idx = state.categories.findIndex((x) => x.id === id);
+  if (idx >= 0) state.categories[idx] = rec;
+  else state.categories.push(rec);
+  persist(true);
+  closeModal("modal-cat");
+  renderAll();
+  toast("Kategori disimpan!");
+}
+
+function deleteCat(id) {
+  state.categories = state.categories.filter((x) => x.id !== id);
+  state.deleted.push({ type: "cat", id, at: new Date().toISOString() });
+  persist(true);
+  renderAll();
+  toast("Kategori dihapus.");
+}
+
+function openGoalModal(id = "") {
+  const g = state.goals.find((x) => x.id === id);
+  $("goal-id").value = g ? g.id : "";
+  $("goal-name").value = g ? g.name : "";
+  $("goal-emoji").value = g ? g.emoji : "🎯";
+  $("goal-target").value = g ? g.target : "";
+  $("goal-saved").value = g ? g.saved : 0;
+  openModal("modal-goal");
+}
+
+function saveGoal() {
+  const name = $("goal-name").value.trim();
+  const target = Number($("goal-target").value);
+  if (!name || !target) return toast("Lengkapi nama & target tabungan.");
+  const id = $("goal-id").value || uid("g");
+  const rec = { id, name, emoji: $("goal-emoji").value.trim() || "🎯", target, saved: Number($("goal-saved").value || 0), updatedAt: new Date().toISOString() };
+  const idx = state.goals.findIndex((x) => x.id === id);
+  if (idx >= 0) state.goals[idx] = rec;
+  else state.goals.push(rec);
+  persist(true);
+  closeModal("modal-goal");
+  renderAll();
+  toast("Target tabungan disimpan!");
+}
+
+function deleteGoal(id) {
+  state.goals = state.goals.filter((x) => x.id !== id);
+  state.deleted.push({ type: "goal", id, at: new Date().toISOString() });
+  persist(true);
+  renderAll();
+  toast("Target tabungan dihapus.");
+}
+
+function saveProfiles() {
+  const now = new Date().toISOString();
+  state.profiles.me = { name: $("p-me-name").value.trim() || "Saya", salary: Number($("p-me-salary").value || 0), payday: Number($("p-me-payday").value || 25), updatedAt: now };
+  state.profiles.wife = { name: $("p-wife-name").value.trim() || "Istri", salary: Number($("p-wife-salary").value || 0), payday: Number($("p-wife-payday").value || 5), updatedAt: now };
+  persist(true);
+  renderAll();
+  toast("Profil gaji disimpan!");
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `jfinance-backup-${todayISO()}.json`;
+  a.click();
+}
+
+function importJSON(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      state = { ...DEFAULT_DATA(), ...parsed };
+      persist(true);
       renderAll();
-      renderAI("ai-tab-host");
-      SyncEngine.startAutoSync();
-      if (device.sbToken && device.sbHouseholdId) {
-        SyncEngine.syncNow(true).catch(() => {});
+      toast("Data berhasil diimpor!");
+    } catch { toast("File JSON tidak valid."); }
+  };
+  r.readAsText(f);
+}
+
+/* =========================================================
+   AI ASSISTANT (DABO 1.0)
+   ========================================================= */
+let forceLocalFallback = false;
+
+function loadAICfg() {
+  try {
+    const raw = localStorage.getItem(LS_AI);
+    const cfg = raw ? JSON.parse(raw) : {};
+    let model = cfg.model || "gemini-3.5-flash-lite";
+    if (["gemini-2.5-flash", "gemini-2.0-flash"].includes(model)) model = "gemini-3.5-flash-lite";
+    if (model === "gemini-2.5-pro") model = "gemini-3.8-flash";
+    return { key: (cfg.key || DEFAULT_GEMINI_KEY || "").trim(), model };
+  } catch {
+    return { key: DEFAULT_GEMINI_KEY, model: "gemini-3.5-flash-lite" };
+  }
+}
+
+function saveAICfg() {
+  const key = $("ai-key").value.trim();
+  const model = $("ai-model").value;
+  localStorage.setItem(LS_AI, JSON.stringify({ key, model }));
+  forceLocalFallback = false;
+  updateAIBadge();
+  toast("Pengaturan Dabo 1.0 disimpan!");
+}
+
+function clearAIKey() {
+  localStorage.removeItem(LS_AI);
+  $("ai-key").value = "";
+  forceLocalFallback = false;
+  updateAIBadge();
+  toast("API Key dihapus dari perangkat ini.");
+}
+
+function updateAIBadge() {
+  const cfg = loadAICfg();
+  const isGemini = !!cfg.key && !forceLocalFallback;
+  const text = isGemini ? "Gemini API" : (cfg.key && forceLocalFallback ? "Mode Lokal (Retry)" : "Mode Lokal");
+  ["ai-badge", "ai-drawer-badge", "set-ai-badge"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.style.background = isGemini ? "var(--accent-soft)" : "var(--warn-soft)";
+    el.style.color = isGemini ? "var(--accent)" : "var(--warn)";
+  });
+}
+
+function onClickAIBadge() {
+  const cfg = loadAICfg();
+  if (!cfg.key) return goTab("settings");
+  forceLocalFallback = false;
+  updateAIBadge();
+  toast("Dabo 1.0 kembali ke Gemini API!");
+}
+
+function toggleAIAutoSave(v) { aiAutoSave = v; }
+function openAIDrawer() { openModal("modal-ai"); renderAIChat(); }
+function clearAIChat() {
+  aiMessages = [{ role: "bot", text: "Chat dibersihkan. Ada yang bisa Dabo 1.0 bantu?" }];
+  renderAIChat();
+}
+function quickAI(text, target = "tab") {
+  const inp = target === "drawer" ? $("ai-input-drawer") : $("ai-input-tab");
+  inp.value = text;
+  sendAIMessage(target);
+}
+
+function handleAIImage(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const [meta, data] = r.result.split(",");
+    const mime = (meta.match(/data:(.*);base64/) || [])[1] || "image/jpeg";
+    pendingAIImage = { mime, data };
+    toast("Foto struk siap dikirim!");
+  };
+  r.readAsDataURL(f);
+}
+
+async function loadGeminiModels() {
+  const key = $("ai-key").value.trim() || loadAICfg().key;
+  const box = $("ai-model-status");
+  if (!key) { box.className = "alert-box alert-err"; box.textContent = "Masukkan Gemini API Key terlebih dahulu."; return; }
+  box.className = "alert-box"; box.textContent = "Memuat daftar model dari Google...";
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error?.message || `HTTP ${res.status}`);
+    const models = (json.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"));
+    const sel = $("ai-model");
+    const cur = sel.value;
+    sel.innerHTML = models.map((m) => {
+      const id = m.name.replace("models/", "");
+      return `<option value="${id}">${id}</option>`;
+    }).join("");
+    if (models.some((m) => m.name.replace("models/", "") === cur)) sel.value = cur;
+    box.className = "alert-box alert-ok";
+    box.textContent = `Berhasil! Ditemukan ${models.length} model aktif untuk API Key Anda.`;
+  } catch (e) {
+    box.className = "alert-box alert-err";
+    box.textContent = `Gagal memuat model: ${e.message}`;
+  }
+}
+
+function renderAIChat() {
+  const html = aiMessages.map((m, idx) => {
+    let extra = "";
+    if (m.transactions?.length) {
+      extra += `<div class="ai-actions"><button class="btn btn-primary btn-sm" onclick="applyAITx(${idx})">💾 Simpan ${m.transactions.length} Transaksi</button></div>`;
+    }
+    if (m.budget && Object.keys(m.budget).length) {
+      extra += `<div class="ai-actions"><button class="btn btn-primary btn-sm" onclick="applyAIBudget(${idx})">📊 Terapkan ke Budget Periode Ini</button></div>`;
+    }
+    if (m.masterActions?.length) {
+      extra += `<div class="ai-actions"><button class="btn btn-primary btn-sm" onclick="applyAIMaster(${idx})">✅ Terapkan ${m.masterActions.length} Perubahan Data</button></div>`;
+    }
+    if (m.retryGemini) {
+      extra += `<div class="ai-actions"><button class="btn btn-accent btn-sm" onclick="retryLastGemini()">🔄 Kembali ke Gemini API & Kirim Ulang</button></div>`;
+    }
+    return `<div class="ai-msg ${m.role}">${escapeHtml(m.text)}${extra}</div>`;
+  }).join("");
+  ["ai-body-tab", "ai-body-drawer"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = html;
+    el.scrollTop = el.scrollHeight;
+  });
+}
+
+function buildAIContext() {
+  const list = filteredTx(activePeriod, "combined");
+  const inc = list.filter((t) => t.type === "income").reduce((s, t) => s + Number(t.amount), 0);
+  const out = list.filter((t) => t.type === "expense").reduce((s, t) => s + Number(t.amount), 0);
+  const sav = list.filter((t) => t.type === "savings").reduce((s, t) => s + Number(t.amount), 0);
+  return JSON.stringify({
+    today: todayISO(),
+    period: activePeriod,
+    profiles: state.profiles,
+    summary: { income: inc, expense: out, savings: sav },
+    categories: state.categories.map((c) => ({ id: c.id, name: c.name, emoji: c.emoji, type: c.type, group: c.group })),
+    goals: state.goals.map((g) => ({ id: g.id, name: g.name, target: g.target, saved: g.saved })),
+    currentBudget: state.budgets[activePeriod] || {}
+  });
+}
+
+async function callGeminiAI(userText, imgObj) {
+  const cfg = loadAICfg();
+  const sysPrompt = `Kamu adalah Dabo 1.0, asisten keuangan keluarga untuk aplikasi J.finance. Bahasa Indonesia santai dan jelas.
+Konteks keuangan live: ${buildAIContext()}
+Kamu BISA mengobrol santai, membuat rencana budget, mencatat transaksi, dan mengelola master data (kategori/target/profil gaji).
+Balas HANYA dalam JSON valid (tanpa markdown) dengan struktur:
+{
+  "reply": "teks jawaban untuk user",
+  "transactions": [{"type":"expense|income|savings","amount":25000,"catId":"c_food","owner":"me|wife","note":"...","date":"YYYY-MM-DD"}],
+  "budget": {"c_food": 2000000},
+  "masterActions": [
+    {"action":"cat_add","name":"...","emoji":"📱","type":"expense|income|savings","group":"needs|wants|savings"},
+    {"action":"cat_delete","id":"..."},
+    {"action":"goal_add","name":"...","emoji":"🎯","target":10000000,"saved":0},
+    {"action":"profile_update","who":"me|wife","name":"...","salary":9000000,"payday":10}
+  ]
+}
+Kosongkan array/object yang tidak relevan.`;
+
+  const history = aiMessages.slice(-8).map((m) => ({
+    role: m.role === "user" ? "user" : "model",
+    parts: [{ text: m.text }]
+  }));
+  const curParts = [{ text: userText || "Tolong analisa foto struk ini dan ekstrak transaksinya." }];
+  if (imgObj) curParts.push({ inline_data: { mime_type: imgObj.mime, data: imgObj.data } });
+  const contents = history.slice(0, -1).concat([{ role: "user", parts: curParts }]);
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.key)}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      system_instruction: { parts: [{ text: sysPrompt }] },
+      contents,
+      generationConfig: { responseMimeType: "application/json" }
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error?.message || `Gemini HTTP ${res.status}`);
+  const parts = data.candidates?.[0]?.content?.parts || [];
+  const rawText = parts.filter((p) => !p.thought && p.text).map((p) => p.text).join("").trim();
+  const cleanJson = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+  return JSON.parse(cleanJson);
+}
+
+function localParse(text) {
+  const tx = [];
+  const re = /([a-zA-Z\s]+?)\s*(\d+(?:[.,]\d+)?)\s*(rb|k|jt|juta)?\b/gi;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const label = m[1].trim();
+    if (!label) continue;
+    let num = parseFloat(m[2].replace(",", "."));
+    const u = (m[3] || "").toLowerCase();
+    if (u === "rb" || u === "k") num *= 1000;
+    else if (u === "jt" || u === "juta") num *= 1000000;
+    if (num >= 100) {
+      tx.push({ type: /gaji|bonus/i.test(label) ? "income" : "expense", amount: Math.round(num), catId: /gaji/i.test(label) ? "c_salary" : "c_food", owner: /istri/i.test(label) ? "wife" : "me", note: label, date: todayISO() });
+    }
+  }
+  return {
+    reply: tx.length ? `Mode Lokal mendeteksi ${tx.length} transaksi. Ketuk Simpan di bawah.` : "Halo! Aku Dabo 1.0 (Mode Lokal). Masukkan Gemini API Key di Setelan agar aku bisa ngobrol fleksibel & kelola budget.",
+    transactions: tx
+  };
+}
+
+async function sendAIMessage(target = "tab") {
+  const inp = target === "drawer" ? $("ai-input-drawer") : $("ai-input-tab");
+  const clean = inp.value.trim();
+  if (!clean && !pendingAIImage) return;
+  inp.value = "";
+  const imgObj = pendingAIImage;
+  pendingAIImage = null;
+
+  aiMessages.push({ role: "user", text: clean || "📷 [Foto Struk]" });
+  aiMessages.push({ role: "bot", text: "⏳ Dabo sedang berpikir..." });
+  renderAIChat();
+
+  const cfg = loadAICfg();
+  let result;
+  if (cfg.key && !forceLocalFallback) {
+    try {
+      result = await callGeminiAI(clean, imgObj);
+    } catch (e) {
+      forceLocalFallback = true;
+      lastFallbackPrompt = clean;
+      updateAIBadge();
+      const loc = localParse(clean);
+      result = {
+        ...loc,
+        reply: `Koneksi Gemini bermasalah (${e.message}), dialihkan ke Mode Lokal.\n\n${loc.reply}`,
+        retryGemini: true
+      };
+    }
+  } else {
+    result = localParse(clean);
+  }
+
+  aiMessages.pop();
+  aiMessages.push({
+    role: "bot",
+    text: result.reply || "Siap!",
+    transactions: result.transactions || [],
+    budget: result.budget || null,
+    masterActions: result.masterActions || [],
+    retryGemini: !!result.retryGemini
+  });
+  renderAIChat();
+  if (aiAutoSave && result.transactions?.length) applyAITx(aiMessages.length - 1);
+}
+
+function retryLastGemini() {
+  forceLocalFallback = false;
+  updateAIBadge();
+  if (lastFallbackPrompt) {
+    const inp = $("modal-ai").classList.contains("hidden") ? $("ai-input-tab") : $("ai-input-drawer");
+    inp.value = lastFallbackPrompt;
+    sendAIMessage($("modal-ai").classList.contains("hidden") ? "tab" : "drawer");
+  }
+}
+
+function applyAITx(idx) {
+  const m = aiMessages[idx];
+  if (!m?.transactions?.length) return;
+  m.transactions.forEach((t) => {
+    state.tx.push({ id: uid("tx"), type: t.type || "expense", owner: t.owner || "me", amount: Number(t.amount || 0), catId: t.catId || "c_food", date: t.date || todayISO(), note: t.note || "", updatedAt: new Date().toISOString() });
+  });
+  m.transactions = [];
+  persist(true); renderAll(); toast("Transaksi dari Dabo disimpan!");
+}
+
+function applyAIBudget(idx) {
+  const m = aiMessages[idx];
+  if (!m?.budget) return;
+  state.budgets[activePeriod] = { ...(state.budgets[activePeriod] || {}), ...m.budget };
+  m.budget = null;
+  persist(true); renderAll(); toast("Budget diterapkan!");
+}
+
+function applyAIMaster(idx) {
+  const m = aiMessages[idx];
+  if (!m?.masterActions?.length) return;
+  m.masterActions.forEach((a) => {
+    if (a.action === "cat_add" && a.name) state.categories.push({ id: uid("c"), name: a.name, emoji: a.emoji || "🏷️", type: a.type || "expense", group: a.group || "needs", updatedAt: new Date().toISOString() });
+    if (a.action === "cat_delete" && a.id) state.categories = state.categories.filter((c) => c.id !== a.id);
+    if (a.action === "goal_add" && a.name) state.goals.push({ id: uid("g"), name: a.name, emoji: a.emoji || "🎯", target: Number(a.target || 0), saved: Number(a.saved || 0), updatedAt: new Date().toISOString() });
+    if (a.action === "profile_update" && (a.who === "me" || a.who === "wife")) {
+      state.profiles[a.who] = { ...state.profiles[a.who], ...(a.name ? { name: a.name } : {}), ...(a.salary ? { salary: Number(a.salary) } : {}), ...(a.payday ? { payday: Number(a.payday) } : {}), updatedAt: new Date().toISOString() };
+    }
+  });
+  m.masterActions = [];
+  persist(true); renderAll(); toast("Master data diperbarui!");
+}
+
+/* =========================================================
+   SUPABASE AUTO CLOUD SYNC
+   ========================================================= */
+const SyncEngine = {
+  syncing: false,
+  dirtyTimer: null,
+  getCfg() {
+    try {
+      const c = JSON.parse(localStorage.getItem(LS_SB) || "{}");
+      return {
+        url: (c.url || DEFAULT_SB_URL).replace(/\/rest\/v1\/?$/i, "").replace(/\/$/, ""),
+        key: c.key || DEFAULT_SB_KEY
+      };
+    } catch { return { url: DEFAULT_SB_URL, key: DEFAULT_SB_KEY }; }
+  },
+  getSession() {
+    try { return JSON.parse(localStorage.getItem(LS_SESSION) || "null"); } catch { return null; }
+  },
+  setUI(status, msg = "") {
+    const pill = $("sync-pill"), pt = $("sync-pill-text"), badge = $("sb-status-badge"), alert = $("sb-alert");
+    pill.className = "sync-pill " + (status === "ok" ? "ok" : status === "busy" ? "busy" : status === "err" ? "err" : "");
+    pt.textContent = status === "ok" ? "Tersinkron" : status === "busy" ? "Menyinkron..." : status === "err" ? "Error" : "Lokal";
+    if (badge) {
+      badge.textContent = status === "ok" ? "Tersinkron" : status === "busy" ? "Proses..." : status === "err" ? "Error" : "Belum Terhubung";
+      badge.className = "badge " + (status === "ok" ? "badge-ok" : status === "err" ? "badge-err" : status === "busy" ? "badge-warn" : "");
+    }
+    if (alert) {
+      if (msg) { alert.className = "alert-box " + (status === "err" ? "alert-err" : "alert-ok"); alert.textContent = msg; }
+      else alert.classList.add("hidden");
+    }
+    const s = this.getSession();
+    if ($("sb-user-info")) $("sb-user-info").textContent = s ? `Terhubung sebagai ${s.email}` : "Sinkronisasi otomatis dua arah antar perangkat";
+  },
+  saveConfig() {
+    const url = $("sb-url").value.trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/$/, "");
+    const key = $("sb-key").value.trim();
+    localStorage.setItem(LS_SB, JSON.stringify({ url, key }));
+    toast("URL & Key Supabase disimpan.");
+  },
+  async login() {
+    this.saveConfig();
+    const { url, key } = this.getCfg();
+    const email = $("sb-email").value.trim();
+    const password = $("sb-pass").value;
+    if (!email || !password) return this.setUI("err", "Isi Email dan Password terlebih dahulu.");
+    this.setUI("busy", "Menghubungkan ke Supabase...");
+    try {
+      const res = await fetch(`${url}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: { apikey: key, "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error_description || json.msg || `HTTP ${res.status}`);
+      // Get household_id
+      const mRes = await fetch(`${url}/rest/v1/household_members?select=household_id&user_id=eq.${json.user.id}`, {
+        headers: { apikey: key, Authorization: `Bearer ${json.access_token}` }
+      });
+      const mJson = await mRes.json();
+      const householdId = mJson?.[0]?.household_id;
+      if (!householdId) throw new Error("Akun belum terdaftar di household_members.");
+      localStorage.setItem(LS_SESSION, JSON.stringify({ access_token: json.access_token, user_id: json.user.id, email: json.user.email, household_id: householdId }));
+      await this.syncNow(true);
+    } catch (e) {
+      this.setUI("err", `Login gagal: ${e.message}`);
+    }
+  },
+  logout() {
+    localStorage.removeItem(LS_SESSION);
+    this.setUI("idle", "");
+    toast("Keluar dari Cloud Sync.");
+  },
+  markDirty() {
+    if (!this.getSession()) return;
+    clearTimeout(this.dirtyTimer);
+    this.dirtyTimer = setTimeout(() => this.syncNow(false), 1200);
+  },
+  async syncNow(showOkMsg = false) {
+    const s = this.getSession();
+    if (!s || this.syncing) return;
+    this.syncing = true;
+    const { url, key } = this.getCfg();
+    const headers = { apikey: key, Authorization: `Bearer ${s.access_token}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" };
+    this.setUI("busy");
+    try {
+      // 1. Push snapshot
+      const upRes = await fetch(`${url}/rest/v1/sync_records?on_conflict=household_id,entity_type,record_id`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify([{
+          household_id: s.household_id,
+          entity_type: "state_snapshot",
+          record_id: "main",
+          payload: state,
+          is_deleted: false,
+          updated_at: new Date().toISOString()
+        }])
+      });
+      if (!upRes.ok) {
+        const txt = await upRes.text();
+        throw new Error(`Gagal kirim data (${upRes.status}): ${txt}`);
       }
-      window.addEventListener("online", () => {
-        if (device.sbToken && device.sbHouseholdId) SyncEngine.syncNow(true).catch(() => {});
+      // 2. Pull snapshot
+      const dlRes = await fetch(`${url}/rest/v1/sync_records?select=entity_type,record_id,payload,is_deleted,updated_at&household_id=eq.${s.household_id}`, {
+        headers: { apikey: key, Authorization: `Bearer ${s.access_token}` }
       });
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && device.sbToken && device.sbHouseholdId) SyncEngine.syncNow(true).catch(() => {});
-      });
-    })();
-  </script>
+      if (!dlRes.ok) {
+        const txt = await dlRes.text();
+        throw new Error(`Gagal tarik data (${dlRes.status}): ${txt}`);
+      }
+      const rows = await dlRes.json();
+      const snap = rows.find((r) => r.entity_type === "state_snapshot" && r.record_id === "main" && !r.is_deleted);
+      if (snap?.payload) {
+        state = { ...DEFAULT_DATA(), ...snap.payload };
+        localStorage.setItem(LS_DATA, JSON.stringify(state));
+        renderAll();
+      }
+      this.setUI("ok", showOkMsg ? "Sinkronisasi berhasil!" : "");
+    } catch (e) {
+      this.setUI("err", e.message);
+    } finally {
+      this.syncing = false;
+    }
+  }
+};
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+function init() {
+  $("sb-logo").innerHTML = PIGGY_SVG;
+  $("mob-logo").innerHTML = PIGGY_SVG;
+  if (localStorage.getItem(LS_DARK) === "1") {
+    document.body.classList.add("dark");
+    $("dark-toggle").classList.add("on");
+    $("btn-dark").textContent = "☀️";
+  }
+  document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  renderAll();
+  if (SyncEngine.getSession()) {
+    SyncEngine.syncNow(false);
+  } else {
+    SyncEngine.setUI("idle");
+  }
+  // Auto background sync
+  setInterval(() => { if (SyncEngine.getSession() && document.visibilityState === "visible") SyncEngine.syncNow(false); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && SyncEngine.getSession()) SyncEngine.syncNow(false); });
+  window.addEventListener("online", () => { if (SyncEngine.getSession()) SyncEngine.syncNow(false); });
+}
+init();
+</script>
 </body>
 </html>
