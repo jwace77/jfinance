@@ -1628,10 +1628,11 @@ const SyncEngine = {
   },
   markDirty() {
     if (!this.getSession()) return;
+    this.isDirty = true;
     clearTimeout(this.dirtyTimer);
-    this.dirtyTimer = setTimeout(() => this.syncNow(false), 1200);
+    this.dirtyTimer = setTimeout(() => this.syncNow(false, true), 1200);
   },
-  async syncNow(showOkMsg = false) {
+  async syncNow(showOkMsg = false, forcePush = false) {
     const s = this.getSession();
     if (!s || this.syncing) return;
     this.syncing = true;
@@ -1639,24 +1640,7 @@ const SyncEngine = {
     const headers = { apikey: key, Authorization: `Bearer ${s.access_token}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" };
     this.setUI("busy");
     try {
-      // 1. Push snapshot
-      const upRes = await fetch(`${url}/rest/v1/sync_records?on_conflict=household_id,entity_type,record_id`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify([{
-          household_id: s.household_id,
-          entity_type: "state_snapshot",
-          record_id: "main",
-          payload: state,
-          is_deleted: false,
-          updated_at: new Date().toISOString()
-        }])
-      });
-      if (!upRes.ok) {
-        const txt = await upRes.text();
-        throw new Error(`Gagal kirim data (${upRes.status}): ${txt}`);
-      }
-      // 2. Pull snapshot
+      // 1. PULL FIRST (never overwrite cloud with an empty fresh device)
       const dlRes = await fetch(`${url}/rest/v1/sync_records?select=entity_type,record_id,payload,is_deleted,updated_at&household_id=eq.${s.household_id}`, {
         headers: { apikey: key, Authorization: `Bearer ${s.access_token}` }
       });
@@ -1666,7 +1650,28 @@ const SyncEngine = {
       }
       const rows = await dlRes.json();
       const snap = rows.find((r) => r.entity_type === "state_snapshot" && r.record_id === "main" && !r.is_deleted);
-      if (snap?.payload) {
+
+      // 2. If there are local unsynced changes (or cloud is empty), PUSH; otherwise adopt cloud data
+      const shouldPush = forcePush || this.isDirty || (!snap && state.tx.length > 0);
+      if (shouldPush) {
+        const upRes = await fetch(`${url}/rest/v1/sync_records?on_conflict=household_id,entity_type,record_id`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify([{
+            household_id: s.household_id,
+            entity_type: "state_snapshot",
+            record_id: "main",
+            payload: state,
+            is_deleted: false,
+            updated_at: new Date().toISOString()
+          }])
+        });
+        if (!upRes.ok) {
+          const txt = await upRes.text();
+          throw new Error(`Gagal kirim data (${upRes.status}): ${txt}`);
+        }
+        this.isDirty = false;
+      } else if (snap?.payload) {
         state = { ...DEFAULT_DATA(), ...snap.payload };
         localStorage.setItem(LS_DATA, JSON.stringify(state));
         renderAll();
