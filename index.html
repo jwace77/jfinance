@@ -700,8 +700,8 @@
         aiKey: "",
         aiModel: "gemini-3.5-flash-lite",
         aiAutoSave: false,
-        sbUrl: "",
-        sbKey: "",
+        sbUrl: "https://asgjnfuzeaknwfdyfgte.supabase.co",
+        sbKey: "sb_publishable_AoToXSXhL4XSZcBAQ1yFEA_qytOYfvd",
         sbEmail: "",
         sbToken: "",
         sbRefresh: "",
@@ -712,6 +712,8 @@
 
       let state = loadJSON(STORE_KEY, defaultState());
       let device = Object.assign(defaultDevice(), loadJSON(DEV_KEY, {}));
+      if (!device.sbUrl) device.sbUrl = "https://asgjnfuzeaknwfdyfgte.supabase.co";
+      if (!device.sbKey) device.sbKey = "sb_publishable_AoToXSXhL4XSZcBAQ1yFEA_qytOYfvd";
       let dirtyMap = loadJSON(DIRTY_KEY, {});
       let editingTxId = null, editingTxType = "expense", pendingRcptUrl = null;
       let editingCatId = null, catReturnToTx = false;
@@ -832,12 +834,22 @@
       }
 
       const SyncEngine = {
+        syncing: false,
+        timer: null,
         markDirty(entity, id, payload, deleted) {
           dirtyMap[entity + ":" + id] = { entity, id, payload, deleted: !!deleted, updated_at: new Date().toISOString() };
           saveDirty();
           if (device.sbToken && device.sbHouseholdId) {
             this.syncNow(true).catch(() => {});
           }
+        },
+        startAutoSync() {
+          if (this.timer) clearInterval(this.timer);
+          this.timer = setInterval(() => {
+            if (!document.hidden && device.sbToken && device.sbHouseholdId) {
+              this.syncNow(true).catch(() => {});
+            }
+          }, 15000);
         },
         async login(url, key, email, password) {
           const base = cleanUrl(url);
@@ -874,66 +886,72 @@
           await this.syncNow(false);
         },
         async syncNow(silent) {
+          if (this.syncing) return;
           if (!device.sbUrl || !device.sbKey || !device.sbToken || !device.sbHouseholdId) {
             if (!silent) toast("Silakan masuk Cloud Sync terlebih dahulu.");
             return;
           }
-          const base = cleanUrl(device.sbUrl);
-          const hdrs = {
-            "apikey": device.sbKey,
-            "Authorization": "Bearer " + device.sbToken,
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates"
-          };
-          const keys = Object.keys(dirtyMap);
-          for (const k of keys) {
-            const d = dirtyMap[k];
-            const up = await fetch(base + "/rest/v1/sync_records?on_conflict=household_id,entity_type,record_id", {
-              method: "POST",
-              headers: hdrs,
-              body: JSON.stringify({
-                household_id: device.sbHouseholdId,
-                entity_type: d.entity,
-                record_id: d.id,
-                payload: d.payload,
-                is_deleted: d.deleted,
-                updated_at: d.updated_at
-              })
-            });
-            if (up.ok) delete dirtyMap[k];
-          }
-          saveDirty();
-
-          const pull = await fetch(base + "/rest/v1/sync_records?select=entity_type,record_id,payload,is_deleted&household_id=eq." + encodeURIComponent(device.sbHouseholdId), {
-            headers: { "apikey": device.sbKey, "Authorization": "Bearer " + device.sbToken }
-          });
-          if (!pull.ok) {
-            const txt = await pull.text();
-            updateSyncBadge("bad", "Error");
-            if (!silent) showAlert("sb-alert", "Gagal tarik data (" + pull.status + "): " + txt, false);
-            return;
-          }
-          const recs = await pull.json();
-          for (const r of recs) {
-            if (r.entity_type === "tx") {
-              state.transactions = state.transactions.filter((t) => t.id !== r.record_id);
-              if (!r.is_deleted && r.payload) state.transactions.push(r.payload);
-            } else if (r.entity_type === "cat") {
-              state.categories = state.categories.filter((c) => c.id !== r.record_id);
-              if (!r.is_deleted && r.payload) state.categories.push(r.payload);
-            } else if (r.entity_type === "goal") {
-              state.goals = state.goals.filter((g) => g.id !== r.record_id);
-              if (!r.is_deleted && r.payload) state.goals.push(r.payload);
-            } else if (r.entity_type === "profile" && !r.is_deleted && r.payload) {
-              state.profiles = r.payload;
-            } else if (r.entity_type === "budget" && !r.is_deleted && r.payload) {
-              state.budgets[r.record_id] = r.payload;
+          this.syncing = true;
+          try {
+            const base = cleanUrl(device.sbUrl);
+            const hdrs = {
+              "apikey": device.sbKey,
+              "Authorization": "Bearer " + device.sbToken,
+              "Content-Type": "application/json",
+              "Prefer": "resolution=merge-duplicates"
+            };
+            const keys = Object.keys(dirtyMap);
+            for (const k of keys) {
+              const d = dirtyMap[k];
+              const up = await fetch(base + "/rest/v1/sync_records?on_conflict=household_id,entity_type,record_id", {
+                method: "POST",
+                headers: hdrs,
+                body: JSON.stringify({
+                  household_id: device.sbHouseholdId,
+                  entity_type: d.entity,
+                  record_id: d.id,
+                  payload: d.payload,
+                  is_deleted: d.deleted,
+                  updated_at: d.updated_at
+                })
+              });
+              if (up.ok) delete dirtyMap[k];
             }
+            saveDirty();
+
+            const pull = await fetch(base + "/rest/v1/sync_records?select=entity_type,record_id,payload,is_deleted&household_id=eq." + encodeURIComponent(device.sbHouseholdId), {
+              headers: { "apikey": device.sbKey, "Authorization": "Bearer " + device.sbToken }
+            });
+            if (!pull.ok) {
+              const txt = await pull.text();
+              updateSyncBadge("bad", "Error");
+              if (!silent) showAlert("sb-alert", "Gagal tarik data (" + pull.status + "): " + txt, false);
+              return;
+            }
+            const recs = await pull.json();
+            for (const r of recs) {
+              if (r.entity_type === "tx") {
+                state.transactions = state.transactions.filter((t) => t.id !== r.record_id);
+                if (!r.is_deleted && r.payload) state.transactions.push(r.payload);
+              } else if (r.entity_type === "cat") {
+                state.categories = state.categories.filter((c) => c.id !== r.record_id);
+                if (!r.is_deleted && r.payload) state.categories.push(r.payload);
+              } else if (r.entity_type === "goal") {
+                state.goals = state.goals.filter((g) => g.id !== r.record_id);
+                if (!r.is_deleted && r.payload) state.goals.push(r.payload);
+              } else if (r.entity_type === "profile" && !r.is_deleted && r.payload) {
+                state.profiles = r.payload;
+              } else if (r.entity_type === "budget" && !r.is_deleted && r.payload) {
+                state.budgets[r.record_id] = r.payload;
+              }
+            }
+            saveData();
+            updateSyncBadge("ok", "Tersinkron");
+            renderAll();
+            if (!silent) toast("Sinkronisasi Supabase berhasil!");
+          } finally {
+            this.syncing = false;
           }
-          saveData();
-          updateSyncBadge("ok", "Tersinkron");
-          renderAll();
-          if (!silent) toast("Sinkronisasi Supabase berhasil!");
         }
       };
 
@@ -1818,6 +1836,16 @@
       applyTheme();
       renderAll();
       renderAI("ai-tab-host");
+      SyncEngine.startAutoSync();
+      if (device.sbToken && device.sbHouseholdId) {
+        SyncEngine.syncNow(true).catch(() => {});
+      }
+      window.addEventListener("online", () => {
+        if (device.sbToken && device.sbHouseholdId) SyncEngine.syncNow(true).catch(() => {});
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && device.sbToken && device.sbHouseholdId) SyncEngine.syncNow(true).catch(() => {});
+      });
     })();
   </script>
 </body>
